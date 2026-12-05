@@ -4,6 +4,7 @@ import (
 	"MusicDex/artists"
 	"encoding/json"
 	"fmt"
+	"html/template"
 	"log"
 	"net/http"
 )
@@ -15,7 +16,7 @@ func Home(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "page introuvable", http.StatusNotFound)
 		return
 	}
-	fmt.Fprintln(w, "Bonjour Boss")
+	fmt.Println("Bonjour boss")
 }
 
 func Artistes(w http.ResponseWriter, r *http.Request) {
@@ -31,8 +32,26 @@ func Artistes(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-type", "Application/json")
 }
 
+func Collection(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "Nous avons rencontrez car la méthode utilisée n'est pas autorisée", http.StatusMethodNotAllowed)
+		return
+	}
+	rep, err := template.ParseFiles("templates/collection.html")
+	if err != nil {
+		http.Error(w, "Nous avons rencontrez un problème pendant le chargement du templates", http.StatusInternalServerError)
+		return
+	}
+	err = rep.Execute(w, artists.AllArtists)
+	if err != nil {
+		http.Error(w, "Nous avons rencontrez un problème", http.StatusInternalServerError)
+		return
+	}
+}
+
 func main() {
 
+	http.HandleFunc("/collection", Collection)
 	http.HandleFunc("/artists", Artistes)
 	http.HandleFunc("/", Home)
 

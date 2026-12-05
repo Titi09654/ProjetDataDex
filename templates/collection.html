@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="statics/style.css">
+    <title>Collection</title>
+</head>
+<body>
+    <header>
+        <section>
+            <h1>Ma collection d'artiste</h1>
+            <p>Retrouvez tous vos artistes préférés</p>
+        </section>
+    </header>
+    <main>
+        <div class="artists-container">
+            {{range .}}
+            <div class="card">
+                <img src="{{.Photo}}" alt="Photo de {{.Nom}}">
+                <h3>{{.Nom}}</h3>
+            </div>
+            {{end}}
+        </div>
+    </main>
+    <footer></footer>
+    
+</body>
+</html>
