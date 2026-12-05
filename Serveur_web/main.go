@@ -16,7 +16,16 @@ func Home(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "page introuvable", http.StatusNotFound)
 		return
 	}
-	fmt.Println("Bonjour boss")
+	rep, err := template.ParseFiles("templates/home.html")
+	if err != nil {
+		http.Error(w, "Nous avons rencontrez un problème pendant le chargement du templates", http.StatusInternalServerError)
+		return
+	}
+	err = rep.Execute(w, nil)
+	if err != nil {
+		http.Error(w, "Nous avons rencontrez un problème", http.StatusInternalServerError)
+		return
+	}
 }
 
 func Artistes(w http.ResponseWriter, r *http.Request) {
@@ -55,6 +64,13 @@ func main() {
 	http.HandleFunc("/artists", Artistes)
 	http.HandleFunc("/", Home)
 
+	err := artists.LoadArtists()
+	if err != nil {
+		log.Println(err)
+		return
+	}
+	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
+	http.Handle("/statics/", http.StripPrefix("/statics/", http.FileServer(http.Dir("statics"))))
 	fmt.Println("Le serveur démare sur http://localhost:8080")
 	log.Fatal(http.ListenAndServe(port, nil))
 }

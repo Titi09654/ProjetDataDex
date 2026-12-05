@@ -8,22 +8,46 @@
 </head>
 <body>
     <header>
+            <img src="static/Logo .png" alt="logo">
+
+
         <section>
-            <h1>Ma collection d'artiste</h1>
+            <h1>Ma collection d'artistes</h1>
             <p>Retrouvez tous vos artistes préférés</p>
         </section>
+        <a href="/" class="home-link">Accueil</a>
     </header>
     <main>
         <div class="artists-container">
             {{range .}}
             <div class="card">
                 <img src="{{.Photo}}" alt="Photo de {{.Nom}}">
-                <h3>{{.Nom}}</h3>
+                <div class="artist-info">
+                     <h3>{{.ID}}</h3>
+                     <h3>{{.Nom}}</h3>
+                </div>
             </div>
             {{end}}
         </div>
     </main>
-    <footer></footer>
+    <footer class="footer">
+         <div class="footer-content">
+
+        <h2>MusicDex</h2>
+
+        <p>Explore, découvre et retrouve tes artistes préférés.</p>
+
+        <nav class="footer-links">
+            <a href="/">Accueil</a>
+            <a href="/collection">Ma collection</a>
+        </nav>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 MusicDex — Tous droits réservés.</p>
+    </div>
+    </footer>
     
 </body>
 </html>
