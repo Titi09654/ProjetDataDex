@@ -1,9 +1,12 @@
 package artists
 
 type Artist struct {
-	ID    int
-	Nom   string
-	Photo string
+	ID         int
+	Nom        string
+	Photo      string
+	Genre      string
+	Biographie string
+	Musiques   []Music
 }
 
 var Artists = []Artist{
