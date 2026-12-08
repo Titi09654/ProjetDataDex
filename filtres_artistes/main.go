@@ -19,21 +19,31 @@ import (
 type Morceau struct {
 	Titre string
 
+	Artiste string
+
+	Genre string
+
 	Style string
 
 	Pays string
+
+	Annee int
 
 	Vues int
 }
 
 type Filtres struct {
-	Pays []string
+	Artiste string
 
-	Style string
+	Pays []string
 
 	Genre string
 
+	Style string
+
 	MotCle string
+
+	Annee int
 
 	MinVues int
 
@@ -44,6 +54,14 @@ type ReponseYouTube struct {
 	Items []struct {
 		Snippet struct {
 			Titre string `json:"title"`
+
+			Chaine string `json:"channelTitle"`
+
+			Description string `json:"description"`
+
+			Tags []string `json:"tags"`
+
+			DatePubli string `json:"publishedAt"`
 		} `json:"snippet"`
 
 		Statistiques struct {
@@ -52,48 +70,92 @@ type ReponseYouTube struct {
 	} `json:"items"`
 }
 
-func musiquesParPays(cle, pays string) []Morceau {
+func extraireAnnee(datePubli string) int {
 
-	lien := fmt.Sprintf("https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&chart=mostPopular&videoCategoryId=10&maxResults=10&regionCode=%s&key=%s", pays, cle)
+	if len(datePubli) < 4 {
 
-	reponse, err := http.Get(lien)
-
-	if err != nil {
-
-		return nil
+		return 0
 
 	}
 
-	defer reponse.Body.Close()
+	annee, _ := strconv.Atoi(datePubli[:4])
 
-	var donnees ReponseYouTube
+	return annee
 
-	if err := json.NewDecoder(reponse.Body).Decode(&donnees); err != nil {
+}
 
-		return nil
+func detecterGenre(titre, description string, tags []string) string {
 
-	}
+	texte := strings.ToLower(titre + " " + description + " " + strings.Join(tags, " "))
 
-	var liste []Morceau
+	genres := []string{"rap", "pop", "rock", "electro", "rnb", "jazz", "afro"}
 
-	for _, element := range donnees.Items {
+	for _, g := range genres {
 
-		vues, _ := strconv.Atoi(element.Statistiques.NbVues)
+		if strings.Contains(texte, g) {
 
-		liste = append(liste, Morceau{
+			return g
 
-			Titre: element.Snippet.Titre,
-
-			Style: "musique",
-
-			Pays: pays,
-
-			Vues: vues,
-		})
+		}
 
 	}
 
-	return liste
+	return "autre"
+
+}
+
+func recupererCatalogue(cle string, paysDisponibles []string) []Morceau {
+
+	var catalogue []Morceau
+
+	for _, pays := range paysDisponibles {
+
+		lien := fmt.Sprintf("https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&chart=mostPopular&videoCategoryId=10&maxResults=25&regionCode=%s&key=%s", pays, cle)
+
+		reponse, err := http.Get(lien)
+
+		if err != nil {
+
+			continue
+
+		}
+
+		var donnees ReponseYouTube
+
+		err = json.NewDecoder(reponse.Body).Decode(&donnees)
+
+		reponse.Body.Close()
+
+		if err != nil {
+
+			continue
+
+		}
+
+		for _, element := range donnees.Items {
+
+			vues, _ := strconv.Atoi(element.Statistiques.NbVues)
+
+			catalogue = append(catalogue, Morceau{
+
+				Titre: element.Snippet.Titre,
+
+				Artiste: element.Snippet.Chaine,
+
+				Genre: detecterGenre(element.Snippet.Titre, element.Snippet.Description, element.Snippet.Tags),
+
+				Pays: pays,
+
+				Annee: extraireAnnee(element.Snippet.DatePubli),
+
+				Vues: vues,
+			})
+
+		}
+
+	}
+
+	return catalogue
 
 }
 
@@ -103,25 +165,41 @@ func filtrerMusiques(liste []Morceau, filtres Filtres) []Morceau {
 
 	for _, m := range liste {
 
+		if filtres.Artiste != "" &&
+
+			!strings.Contains(strings.ToLower(m.Artiste), strings.ToLower(filtres.Artiste)) &&
+
+			!strings.Contains(strings.ToLower(m.Titre), strings.ToLower(filtres.Artiste)) {
+
+			continue
+
+		}
+
 		if len(filtres.Pays) > 0 && !dansListe(filtres.Pays, m.Pays) {
 
 			continue
 
 		}
 
-		if filtres.Style != "" && !strings.EqualFold(m.Style, filtres.Style) {
+		if filtres.Genre != "" && !strings.EqualFold(m.Genre, filtres.Genre) {
 
 			continue
 
 		}
 
-		if filtres.Genre != "" && !strings.Contains(strings.ToLower(m.Titre), strings.ToLower(filtres.Genre)) {
+		if filtres.Style != "" && !strings.Contains(strings.ToLower(m.Titre), strings.ToLower(filtres.Style)) {
 
 			continue
 
 		}
 
 		if filtres.MotCle != "" && !strings.Contains(strings.ToLower(m.Titre), strings.ToLower(filtres.MotCle)) {
+
+			continue
+
+		}
+
+		if filtres.Annee > 0 && m.Annee != filtres.Annee {
 
 			continue
 
@@ -181,29 +259,43 @@ func main() {
 
 	}
 
+	pays := []string{"FR", "US", "GB", "DE", "ES", "IT", "BR", "KR", "JP", "CA"}
+
+	catalogue := recupererCatalogue(cle, pays)
+
 	filtres := Filtres{
 
-		Pays: []string{"FR", "US", "JP"},
+		Artiste: "",
 
-		Style: "musique",
+		Pays: []string{},
 
 		Genre: "",
 
+		Style: "",
+
 		MotCle: "",
 
-		MinVues: 50000,
+		Annee: 0,
+
+		MinVues: 0,
 
 		TrierPar: "vues",
 	}
 
-	var morceaux []Morceau
+	resultats := filtrerMusiques(catalogue, filtres)
 
-	for _, pays := range filtres.Pays {
+	if len(resultats) == 0 {
 
-		morceaux = append(morceaux, musiquesParPays(cle, pays)...)
+		fmt.Println("Aucun morceau trouvé")
+
+		return
 
 	}
 
-	fmt.Println(filtrerMusiques(morceaux, filtres))
+	for _, m := range resultats {
+
+		fmt.Printf("- %s | %s | %s | %s | %d | %d vues\n", m.Titre, m.Artiste, m.Genre, m.Pays, m.Annee, m.Vues)
+
+	}
 
 }
