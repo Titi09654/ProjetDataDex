@@ -31,6 +31,8 @@ type Filtres struct {
 
 	Style string
 
+	Genre string
+
 	MotCle string
 
 	MinVues int
@@ -113,6 +115,12 @@ func filtrerMusiques(liste []Morceau, filtres Filtres) []Morceau {
 
 		}
 
+		if filtres.Genre != "" && !strings.Contains(strings.ToLower(m.Titre), strings.ToLower(filtres.Genre)) {
+
+			continue
+
+		}
+
 		if filtres.MotCle != "" && !strings.Contains(strings.ToLower(m.Titre), strings.ToLower(filtres.MotCle)) {
 
 			continue
@@ -178,6 +186,8 @@ func main() {
 		Pays: []string{"FR", "US", "JP"},
 
 		Style: "musique",
+
+		Genre: "",
 
 		MotCle: "",
 
