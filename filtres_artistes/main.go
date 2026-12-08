@@ -5,11 +5,7 @@ import (
 
 	"fmt"
 
-	"io"
-
 	"net/http"
-
-	"net/url"
 
 	"os"
 
@@ -18,8 +14,6 @@ import (
 	"strconv"
 
 	"strings"
-
-	"time"
 )
 
 type Morceau struct {
@@ -37,6 +31,8 @@ type Filtres struct {
 
 	Style string
 
+	MotCle string
+
 	MinVues int
 
 	TrierPar string
@@ -45,135 +41,79 @@ type Filtres struct {
 type ReponseYouTube struct {
 	Items []struct {
 		Snippet struct {
-			Title string `json:"title"`
+			Titre string `json:"title"`
 		} `json:"snippet"`
 
-		Statistics struct {
-			ViewCount string `json:"viewCount"`
+		Statistiques struct {
+			NbVues string `json:"viewCount"`
 		} `json:"statistics"`
 	} `json:"items"`
 }
 
-func RecupererJSONYouTube(cleAPI string, pays string) ([]byte, error) {
+func musiquesParPays(cle, pays string) []Morceau {
 
-	params := url.Values{}
+	lien := fmt.Sprintf("https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&chart=mostPopular&videoCategoryId=10&maxResults=10&regionCode=%s&key=%s", pays, cle)
 
-	params.Set("key", cleAPI)
-
-	params.Set("part", "snippet,statistics")
-
-	params.Set("chart", "mostPopular")
-
-	params.Set("videoCategoryId", "10")
-
-	params.Set("maxResults", "10")
-
-	if pays != "" {
-
-		params.Set("regionCode", strings.ToUpper(pays))
-
-	}
-
-	endpoint := "https://www.googleapis.com/youtube/v3/videos?" + params.Encode()
-
-	client := &http.Client{Timeout: 10 * time.Second}
-
-	resp, err := client.Get(endpoint)
+	reponse, err := http.Get(lien)
 
 	if err != nil {
 
-		return nil, err
+		return nil
 
 	}
 
-	defer resp.Body.Close()
+	defer reponse.Body.Close()
 
-	corps, err := io.ReadAll(resp.Body)
+	var donnees ReponseYouTube
 
-	if err != nil {
+	if err := json.NewDecoder(reponse.Body).Decode(&donnees); err != nil {
 
-		return nil, err
-
-	}
-
-	if resp.StatusCode != http.StatusOK {
-
-		return nil, fmt.Errorf("statut HTTP %d : %s", resp.StatusCode, string(corps))
+		return nil
 
 	}
 
-	return corps, nil
+	var liste []Morceau
 
-}
+	for _, element := range donnees.Items {
 
-func ConvertirJSONYouTube(jsonBrut []byte, paysDefaut string, styleDefaut string) ([]Morceau, error) {
+		vues, _ := strconv.Atoi(element.Statistiques.NbVues)
 
-	var rep ReponseYouTube
+		liste = append(liste, Morceau{
 
-	if err := json.Unmarshal(jsonBrut, &rep); err != nil {
+			Titre: element.Snippet.Titre,
 
-		return nil, err
+			Style: "musique",
 
-	}
-
-	morceaux := make([]Morceau, 0, len(rep.Items))
-
-	for _, item := range rep.Items {
-
-		vues, _ := strconv.Atoi(item.Statistics.ViewCount)
-
-		morceaux = append(morceaux, Morceau{
-
-			Titre: item.Snippet.Title,
-
-			Style: styleDefaut,
-
-			Pays: paysDefaut,
+			Pays: pays,
 
 			Vues: vues,
 		})
 
 	}
 
-	return morceaux, nil
+	return liste
 
 }
 
-func paysAutorise(paysMorceau string, paysFiltres []string) bool {
+func filtrerMusiques(liste []Morceau, filtres Filtres) []Morceau {
 
-	if len(paysFiltres) == 0 {
+	var resultat []Morceau
 
-		return true
+	for _, m := range liste {
 
-	}
-
-	for _, p := range paysFiltres {
-
-		if strings.EqualFold(paysMorceau, p) {
-
-			return true
-
-		}
-
-	}
-
-	return false
-
-}
-
-func FiltrerEtTrierMusiques(morceaux []Morceau, filtres Filtres) []Morceau {
-
-	resultat := []Morceau{}
-
-	for _, m := range morceaux {
-
-		if !paysAutorise(m.Pays, filtres.Pays) {
+		if len(filtres.Pays) > 0 && !dansListe(filtres.Pays, m.Pays) {
 
 			continue
 
 		}
 
 		if filtres.Style != "" && !strings.EqualFold(m.Style, filtres.Style) {
+
+			continue
+
+		}
+
+		if filtres.MotCle != "" && !strings.Contains(strings.ToLower(m.Titre), strings.ToLower(filtres.MotCle)) {
 
 			continue
 
@@ -205,59 +145,55 @@ func FiltrerEtTrierMusiques(morceaux []Morceau, filtres Filtres) []Morceau {
 
 }
 
+func dansListe(liste []string, valeur string) bool {
+
+	for _, item := range liste {
+
+		if strings.EqualFold(item, valeur) {
+
+			return true
+
+		}
+
+	}
+
+	return false
+
+}
+
 func main() {
 
-	cleAPI := os.Getenv("YOUTUBE_API_KEY")
+	cle := os.Getenv("YOUTUBE_API_KEY")
 
-	if cleAPI == "" {
+	if cle == "" {
 
-		fmt.Println("Variable YOUTUBE_API_KEY manquante")
+		fmt.Println("Il manque YOUTUBE_API_KEY")
 
 		return
 
 	}
 
-	mesFiltres := Filtres{
+	filtres := Filtres{
 
 		Pays: []string{"FR", "US", "JP"},
 
 		Style: "musique",
+
+		MotCle: "",
 
 		MinVues: 50000,
 
 		TrierPar: "vues",
 	}
 
-	tousLesMorceaux := []Morceau{}
+	var morceaux []Morceau
 
-	for _, codePays := range mesFiltres.Pays {
+	for _, pays := range filtres.Pays {
 
-		jsonYouTube, err := RecupererJSONYouTube(cleAPI, codePays)
-
-		if err != nil {
-
-			fmt.Println("Erreur API YouTube pour", codePays, ":", err)
-
-			continue
-
-		}
-
-		morceauxPays, err := ConvertirJSONYouTube(jsonYouTube, codePays, "musique")
-
-		if err != nil {
-
-			fmt.Println("Erreur lecture JSON pour", codePays, ":", err)
-
-			continue
-
-		}
-
-		tousLesMorceaux = append(tousLesMorceaux, morceauxPays...)
+		morceaux = append(morceaux, musiquesParPays(cle, pays)...)
 
 	}
 
-	resultats := FiltrerEtTrierMusiques(tousLesMorceaux, mesFiltres)
-
-	fmt.Println("Résultats :", resultats)
+	fmt.Println(filtrerMusiques(morceaux, filtres))
 
 }
