@@ -33,7 +33,7 @@ type Morceau struct {
 }
 
 type Filtres struct {
-	Pays string
+	Pays []string
 
 	Style string
 
@@ -66,7 +66,7 @@ func RecupererJSONYouTube(cleAPI string, pays string) ([]byte, error) {
 
 	params.Set("videoCategoryId", "10")
 
-	params.Set("maxResults", "20")
+	params.Set("maxResults", "10")
 
 	if pays != "" {
 
@@ -139,13 +139,35 @@ func ConvertirJSONYouTube(jsonBrut []byte, paysDefaut string, styleDefaut string
 
 }
 
+func paysAutorise(paysMorceau string, paysFiltres []string) bool {
+
+	if len(paysFiltres) == 0 {
+
+		return true
+
+	}
+
+	for _, p := range paysFiltres {
+
+		if strings.EqualFold(paysMorceau, p) {
+
+			return true
+
+		}
+
+	}
+
+	return false
+
+}
+
 func FiltrerEtTrierMusiques(morceaux []Morceau, filtres Filtres) []Morceau {
 
 	resultat := []Morceau{}
 
 	for _, m := range morceaux {
 
-		if filtres.Pays != "" && !strings.EqualFold(m.Pays, filtres.Pays) {
+		if !paysAutorise(m.Pays, filtres.Pays) {
 
 			continue
 
@@ -197,7 +219,7 @@ func main() {
 
 	mesFiltres := Filtres{
 
-		Pays: "FR",
+		Pays: []string{"FR", "US", "JP"},
 
 		Style: "musique",
 
@@ -206,27 +228,35 @@ func main() {
 		TrierPar: "vues",
 	}
 
-	jsonYouTube, err := RecupererJSONYouTube(cleAPI, mesFiltres.Pays)
+	tousLesMorceaux := []Morceau{}
 
-	if err != nil {
+	for _, codePays := range mesFiltres.Pays {
 
-		fmt.Println("Erreur API YouTube :", err)
+		jsonYouTube, err := RecupererJSONYouTube(cleAPI, codePays)
 
-		return
+		if err != nil {
+
+			fmt.Println("Erreur API YouTube pour", codePays, ":", err)
+
+			continue
+
+		}
+
+		morceauxPays, err := ConvertirJSONYouTube(jsonYouTube, codePays, "musique")
+
+		if err != nil {
+
+			fmt.Println("Erreur lecture JSON pour", codePays, ":", err)
+
+			continue
+
+		}
+
+		tousLesMorceaux = append(tousLesMorceaux, morceauxPays...)
 
 	}
 
-	morceaux, err := ConvertirJSONYouTube(jsonYouTube, mesFiltres.Pays, "musique")
-
-	if err != nil {
-
-		fmt.Println("Erreur lecture JSON :", err)
-
-		return
-
-	}
-
-	resultats := FiltrerEtTrierMusiques(morceaux, mesFiltres)
+	resultats := FiltrerEtTrierMusiques(tousLesMorceaux, mesFiltres)
 
 	fmt.Println("Résultats :", resultats)
 
