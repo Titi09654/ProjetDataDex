@@ -1,0 +1,129 @@
+package handlers
+
+import (
+	"MusicDex/artists"
+	"MusicDex/recherches"
+	"MusicDex/wikipedia"
+	"MusicDex/yootube"
+	"fmt"
+	"html/template"
+	"net/http"
+	"strconv"
+	"strings"
+)
+
+type PageMusique struct {
+	Nom             string
+	Musique         []artists.Music
+	MusiquesSauvees []artists.Music
+	ID              int
+}
+
+func ArtistMusic(w http.ResponseWriter, r *http.Request) {
+	chemin := r.URL.Path
+	supprimer := "/artist/music/"
+	id := strings.TrimPrefix(chemin, supprimer)
+	inte, err := strconv.Atoi(id)
+	if err != nil {
+		http.Error(w, "Nous avons rencontrer un problème désolé", http.StatusInternalServerError)
+		return
+	}
+	for _, artist := range artists.AllArtists {
+		if inte == artist.ID {
+			listMusic := yootube.MusicYoo(artist.Nom)
+			Music := PageMusique{
+				Nom:     artist.Nom,
+				Musique: listMusic,
+				ID:      artist.ID,
+			}
+			repo, err := template.ParseFiles("templates/MusiqueArtiste.html")
+			if err != nil {
+				http.Error(w, "Désolé nous avons rencontrer un problème lors du chargement.", http.StatusInternalServerError)
+				fmt.Println(err)
+				return
+			}
+			err = repo.Execute(w, Music)
+			if err != nil {
+				http.Error(w, "Nous avons rencontrer un problème désolé", http.StatusInternalServerError)
+				return
+			}
+			return
+		}
+	}
+	http.Error(w, "Page introuvable", http.StatusNotFound)
+}
+func ArtistDetail(w http.ResponseWriter, r *http.Request) {
+	requ := r.URL.Path
+	suppr := "/artist/"
+	nb := strings.TrimPrefix(requ, suppr)
+
+	rep, err := strconv.Atoi(nb)
+	if err != nil {
+		http.Error(w, "L'artist n'existe pas", http.StatusBadRequest)
+		return
+	}
+	for i, artist := range artists.AllArtists {
+		if rep == artist.ID {
+			if artist.Biographie == "" {
+				bio := wikipedia.TitreWiki(artist.Nom, "")
+				artists.AllArtists[i].Biographie = wikipedia.BioWiki(bio)
+			}
+			l, err := template.ParseFiles("templates/artist.html")
+			if err != nil {
+				http.Error(w, "Nous avons rencontrer un poblème desolé", http.StatusInternalServerError)
+				return
+			}
+			fmt.Println(artist.Photo)
+			err = l.Execute(w, artists.AllArtists[i])
+			if err != nil {
+				http.Error(w, "Nous avons rencontrer un problème desolé", http.StatusInternalServerError)
+				return
+			}
+			return
+		}
+	}
+	http.Error(w, "Page introuvable", http.StatusNotFound)
+}
+func RechercheMusic(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "Méthode non autorisée", http.StatusMethodNotAllowed)
+		return
+	}
+
+	artistID, err := strconv.Atoi(r.URL.Query().Get("artistID"))
+	if err != nil {
+		http.Error(w, "Identifiant artiste invalide", http.StatusBadRequest)
+		return
+	}
+
+	titre := r.URL.Query().Get("q")
+	if strings.TrimSpace(titre) == "" {
+		http.Error(w, "Veuillez saisir un titre", http.StatusBadRequest)
+		return
+	}
+
+	for _, artist := range artists.AllArtists {
+		if artist.ID == artistID {
+			musiques := recherches.RechercheMusique(titre, artist.Nom)
+
+			page := PageMusique{
+				Nom:     artist.Nom,
+				ID:      artist.ID,
+				Musique: musiques,
+			}
+
+			repo, err := template.ParseFiles("templates/MusiqueArtiste.html")
+			if err != nil {
+				http.Error(w, "Erreur de chargement", http.StatusInternalServerError)
+				return
+			}
+
+			if err := repo.Execute(w, page); err != nil {
+				fmt.Println(err)
+			}
+			return
+		}
+	}
+
+	http.Error(w, "Artiste introuvable", http.StatusNotFound)
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"  href="/statics/style5.css">
+    <title>Recherches artistes | musique</title>
+</head>
+<body>
+    <header>
+        <img src="static/Logo .png" alt="Logo">
+
+        
+        <a href="/collection">Collection</a>
+        <a href="/">Accueil</a>
+    </header>
+    <main>
+        <form method="GET" action="/recherches">
+            <label for="recherche">Recherche</label>
+            <input type="text" id="recherche" name="q" placeholder="Nom d'un artiste ou d'une musique">
+            <button type="submit">Envoyer</button>
+           
+        </form>
+        
+        {{if .Recherche}}
+            <h2>Recherche effectuée</h2>
+            <p>{{.Recherche}}</p>
+
+            <h3>Les artistes trouvés :</h3>
+
+            <div class="artistes-container">
+                {{range .Artistes}}
+                <div class="artiste-card">
+                    <a href="/artist/{{.ID}}">
+                    <img src="{{.Photo}}" alt="Photo de {{.Nom}}">
+                    </a>
+                    <p>{{.Nom}}</p>
+                </div>
+                {{else}}
+                <br>
+                <div class="artiste-absent">
+                    <h3>Artiste non dans le catalogue.</h3>
+                    <br>
+                    <p>Vous pouvez tout de même écouter ses musiques grâce aux résultats YouTube.</p>
+                </div>
+                {{end}}
+            </div>
+            <br>
+            <h3>Les musiques trouvées :</h3>
+
+            <div class="musiques-container">
+                {{range .Musique}}
+                <div class="musique-card">
+                    <p>{{.Titre}}</p>
+                    <iframe
+                    src="https://www.youtube.com/embed/{{.VideoID}}"
+                    title="Lecteur YouTube" allowfullscreen>
+                    </iframe>
+                </div>
+        {{else}}
+        <p>Aucune musique trouvée.</p>
+                {{end}}
+            </div>
+        {{end}}   
+    </main>  
+</body>
+</html>

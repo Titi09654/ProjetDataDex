@@ -12,14 +12,16 @@
 
 
         <section>
-            <h1>Ma collection d'artistes</h1>
+            <h1>Collection d'artistes</h1>
             <p>Retrouvez tous vos artistes préférés</p>
         </section>
+        <a href="/recherches" class="home-link">Recherche</a>
         <a href="/" class="home-link">Accueil</a>
     </header>
     <main>
         <div class="artists-container">
             {{range .}}
+            <a href="/artist/{{.ID}}">
             <div class="card">
                 <img src="{{.Photo}}" alt="Photo de {{.Nom}}">
                 <div class="artist-info">
@@ -27,6 +29,7 @@
                      <h3>{{.Nom}}</h3>
                 </div>
             </div>
+            </a>
             {{end}}
         </div>
     </main>

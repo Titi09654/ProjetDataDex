@@ -1,0 +1,268 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Arial', sans-serif;
+    color: #FFFFFF;
+    background:
+        radial-gradient(ellipse at 15% 15%, rgba(116, 35, 190, 0.18), transparent 35%),
+        radial-gradient(ellipse at 85% 55%, rgba(80, 20, 140, 0.13), transparent 35%),
+        #08070D;
+    overflow-x: hidden;
+}
+header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 7%;
+    background-color: #0B0910;
+    border-bottom: 1px solid #282130;
+}
+
+header img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+
+header a {
+    color: #E8DDF5;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 10px 20px;
+    border: 1px solid #493858;
+    border-radius: 7px;
+    transition: background-color 0.3s ease,
+                border-color 0.3s ease;
+}
+
+header a:hover {
+    background-color: #2B2038;
+    border-color: #B99AE0;
+}
+.music-main {
+    width: 88%;
+    max-width: 1500px;
+    margin: 65px auto 100px;
+}
+.artist-title {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 65px;
+    text-align: center;
+    font-size: clamp(32px, 5vw, 55px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    text-shadow: 0 0 25px rgba(168, 85, 247, 0.3);
+}
+.artist-title::after {
+    content: "";
+    display: block;
+    width: 65%;
+    height: 4px;
+    margin: 18px auto 0;
+    border-radius: 20px;
+    background: linear-gradient(90deg, transparent, #8B35D6, #D8A5FF, #8B35D6, transparent);
+    box-shadow: 0 0 18px rgba(168, 85, 247, 0.7);
+}
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+}
+.music-card {
+    position: relative;
+    padding: 18px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #1B1525, #100D16 70%);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    border-radius: 17px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    transition: transform 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+}
+.music-card::before {
+    content: "";
+    position: absolute;
+    top: -90px;
+    right: -90px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(145, 55, 220, 0.13);
+    filter: blur(45px);
+    pointer-events: none;
+    transition: background 0.35s ease;
+}
+
+.music-card:hover {
+    transform: translateY(-9px);
+    border-color: #A855F7;
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.5),
+        0 0 25px rgba(139, 53, 214, 0.18);
+}
+
+.music-card:hover::before {
+    background: rgba(168, 85, 247, 0.3);
+}
+.music-card h3 {
+    position: relative;
+    min-height: 55px;
+    margin-bottom: 18px;
+    padding: 8px 0 8px 14px;
+    display: flex;
+    align-items: center;
+
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.5;
+    letter-spacing: 0.4px;
+
+    border-left: 3px solid #A855F7;
+    text-shadow: 0 0 12px rgba(168, 85, 247, 0.25);
+
+    transition: color 0.3s ease,
+                border-color 0.3s ease,
+                text-shadow 0.3s ease;
+}
+
+.music-card h3::before {
+    content: "♫";
+    flex-shrink: 0;
+    margin-right: 12px;
+
+    color: #C084FC;
+    font-size: 25px;
+
+    text-shadow: 0 0 15px #A855F7;
+    transition: transform 0.3s ease;
+}
+
+.music-card:hover h3 {
+    color: #DDB5FF;
+    border-color: #D8A5FF;
+    text-shadow: 0 0 15px rgba(168, 85, 247, 0.65);
+}
+
+.music-card:hover h3::before {
+    transform: scale(1.25) rotate(-8deg);
+}
+.music-card iframe {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 11px;
+    background-color: #050408;
+}
+@media screen and (max-width: 1050px) {
+    .music-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+    }
+}
+
+@media screen and (max-width: 650px) {
+    .music-header {
+        height: 70px;
+        padding: 0 5%;
+    }
+
+    .music-header h1 {
+        font-size: 24px;
+    }
+
+    .music-main {
+        width: 91%;
+        margin: 45px auto 70px;
+    }
+
+    .artist-title {
+        margin-bottom: 40px;
+        letter-spacing: 1px;
+    }
+
+    .music-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .music-card {
+        padding: 14px;
+    }
+}
+.footer {
+    position: relative;
+    z-index: 2;
+    background: #0B0910;
+    border-top: 1px solid #282130;
+    padding: 35px 7% 0;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 28px;
+    text-align: center;
+}
+
+.footer-content h2 {
+    margin-bottom: 8px;
+    color: #C5A5F2;
+    font-size: 1.7rem;
+    letter-spacing: 0.5px;
+}
+
+.footer-content p {
+    margin-bottom: 20px;
+    color: #AAA0B7;
+    font-size: 0.92rem;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.footer-links a {
+    color: #D5CDDF;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.25s ease;
+}
+
+.footer-links a:hover {
+    color: #C5A5F2;
+}
+
+.footer-bottom {
+    padding: 18px 0;
+    border-top: 1px solid #282130;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #817789;
+    font-size: 0.8rem;
+}
+

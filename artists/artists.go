@@ -6,7 +6,7 @@ type Artist struct {
 	Photo      string
 	Genre      string
 	Biographie string
-	Musiques   []Music
+	ChannelID  string
 }
 
 var Artists = []Artist{
@@ -15,9 +15,9 @@ var Artists = []Artist{
 	{ID: 3, Nom: "Dadju", Photo: "static/dadju1.jpg"},
 	{ID: 4, Nom: "Beyoncé", Photo: "static/beyoncé1.jpg"},
 	{ID: 5, Nom: "David Okit", Photo: "static/Dakit okit1.jpg"},
-	{ID: 6, Nom: "Gaillard Jules", Photo: "static/Gaillard jules2.jpg"},
+	{ID: 6, Nom: "The Weeknd", Photo: "static/The wenknd.jpg"},
 	{ID: 7, Nom: "Stromae", Photo: "static/stromae.jpg"},
-	{ID: 8, Nom: "kendrick lamar", Photo: "static/kendrick  lamar.jpg"},
+	{ID: 8, Nom: "kendrick Lamar", Photo: "static/kendrick  lamar.jpg"},
 	{ID: 9, Nom: "Drake", Photo: "static/Drake.jpg"},
 	{ID: 10, Nom: "Travis scott", Photo: "static/Travis scott.jpg"},
 	{ID: 11, Nom: "Dellafuente", Photo: "static/Dellafuente.jpg"},

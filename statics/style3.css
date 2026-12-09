@@ -1,0 +1,543 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #09080D;
+    color: #FFFFFF;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+}
+
+/* HEADER */
+
+header {
+    height: 85px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0D0A12;
+    border-bottom: 1px solid #302039;
+}
+
+/* CONTENU PRINCIPAL */
+
+main {
+    min-height: calc(100vh - 85px);
+    padding: 55px 6% 75px;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(
+            ellipse at 85% 15%,
+            rgba(145, 58, 210, 0.13),
+            transparent 45%
+        ),
+        #09080D;
+}
+
+.artist-detail {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* MISE EN PAGE */
+
+.card_artist {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
+    column-gap: 55px;
+    row-gap: 24px;
+    align-items: center;
+}
+
+/* NOM DE L'ARTISTE */
+
+.card_artist h1 {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    color: #FFFFFF;
+    font-size: clamp(2rem, 4vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    overflow-wrap: anywhere;
+}
+
+.card_artist h1::first-letter {
+    color: #C49AFF;
+}
+
+/* PHOTO */
+
+.card_artist img {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    width: 100%;
+    max-height: 680px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 14px;
+    border: 1px solid #75439A;
+    box-shadow: 0 15px 50px rgba(113, 45, 165, 0.18);
+}
+
+/* TITRE BIOGRAPHIE */
+
+.card_artist h3 {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    margin-bottom: -12px;
+    color: #C49AFF;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.card_artist h3::before {
+    content: "♫";
+    margin-right: 12px;
+    color: #A855F7;
+}
+
+/* TEXTE */
+
+.card_artist p {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: start;
+    max-width: 680px;
+    color: #C8C1D1;
+    font-size: 1.05rem;
+    line-height: 1.95;
+    overflow-wrap: anywhere;
+}
+
+/* TABLETTE */
+
+@media (max-width: 850px) {
+    main {
+        padding: 40px 5%;
+    }
+
+    .card_artist {
+        grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.15fr);
+        column-gap: 28px;
+    }
+
+    .card_artist h1 {
+        font-size: clamp(1.8rem, 4vw, 2.7rem);
+    }
+
+    .card_artist p {
+        font-size: 0.95rem;
+        line-height: 1.8;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    header {
+        height: 65px;
+    }
+
+    main {
+        min-height: calc(100vh - 65px);
+        padding: 30px 5% 50px;
+    }
+
+    .card_artist {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .card_artist h1 {
+        order: 0;
+        font-size: 2rem;
+        letter-spacing: -0.7px;
+    }
+
+    .card_artist img {
+        order: 1;
+        width: 100%;
+        max-height: 480px;
+        aspect-ratio: 4 / 5;
+    }
+
+    .card_artist h3 {
+        order: 2;
+        margin: 5px 0 -10px;
+        font-size: 1.3rem;
+    }
+
+    .card_artist p {
+        order: 3;
+        font-size: 0.96rem;
+        line-height: 1.85;
+    }
+}
+/* EN-TÊTE */
+
+.site-header {
+    height: 86px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #09070E;
+    border-bottom: 1px solid #302039;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.brand img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 19px;
+    border: 1px solid #7137A0;
+    border-radius: 30px;
+    color: #D5A3FF;
+    background: #160D20;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.25s ease;
+}
+
+.back-link:hover {
+    background: #321643;
+}
+
+.arrow {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+/* CONTENU ARTISTE */
+
+.card_artist {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.1fr);
+    column-gap: 48px;
+    row-gap: 0;
+    align-items: center;
+}
+
+.artist-photo {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.artist-content {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+}
+
+/* PETIT LABEL ARTISTE ET TRAIT */
+
+.artist-label {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 16px;
+    color: #C49AFF;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.label-line {
+    width: 100%;
+    max-width: 180px;
+    height: 1px;
+    background: linear-gradient(90deg, #A855F7, transparent);
+}
+
+/* NOM ET TRAIT VIOLET */
+
+.artist-content h1 {
+    color: #FFFFFF;
+    font-size: clamp(2.4rem, 4vw, 4.5rem);
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    overflow-wrap: anywhere;
+}
+
+.artist-content h1::first-letter {
+    color: #C49AFF;
+}
+
+.title-underline {
+    width: 85px;
+    height: 5px;
+    margin: 18px 0 28px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #9333EA, #D8A4FF);
+    box-shadow: 0 0 18px rgba(168, 85, 247, 0.3);
+}
+
+/* BIOGRAPHIE ET ICÔNE */
+
+.bio-title {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 12px;
+    color: #FFFFFF;
+    font-size: 1.5rem;
+}
+
+.music-icon {
+    color: #B56AFF;
+    font-size: 2rem;
+}
+
+.artist-content p {
+    margin-bottom: 25px;
+    color: #C8C1D1;
+    font-size: 1rem;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+/* BOUTON ÉCOUTER */
+
+.listen-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 11px 22px;
+    border: 1.5px solid #BD52F5;
+    border-radius: 30px;
+    color: #D9A1FF;
+    text-decoration: none;
+    font-weight: 700;
+    transition: background 0.25s ease,
+                color 0.25s ease,
+                transform 0.25s ease;
+}
+
+.listen-button span {
+    color: #C15CFF;
+}
+
+.listen-button:hover {
+    background: #351344;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* FOOTER */
+
+.site-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    padding: 20px 5%;
+    color: #A68ABF;
+    font-size: 0.85rem;
+}
+
+.site-footer span {
+    flex: 1;
+    height: 1px;
+    background: #49245F;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .site-header {
+        height: auto;
+        min-height: 75px;
+        padding: 10px 5%;
+    }
+
+    .brand {
+        gap: 7px;
+        font-size: 1.15rem;
+    }
+
+    .brand img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .back-link {
+        gap: 6px;
+        padding: 8px 10px;
+        font-size: 0.75rem;
+    }
+
+    .arrow {
+        font-size: 1.1rem;
+    }
+
+    .card_artist {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+    }
+
+    .artist-photo {
+        width: 100%;
+        max-height: 480px;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+    }
+
+    .artist-content h1 {
+        font-size: 2.4rem;
+    }
+
+    .artist-content p {
+        font-size: 0.95rem;
+    }
+}
+.footer {
+    position: relative;
+    z-index: 2;
+    background: #0B0910;
+    border-top: 1px solid #282130;
+    padding: 35px 7% 0;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 28px;
+    text-align: center;
+}
+
+.footer-content h2 {
+    margin-bottom: 8px;
+    color: #C5A5F2;
+    font-size: 1.7rem;
+    letter-spacing: 0.5px;
+}
+
+.footer-content p {
+    margin-bottom: 20px;
+    color: #AAA0B7;
+    font-size: 0.92rem;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.footer-links a {
+    color: #D5CDDF;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.25s ease;
+}
+
+.footer-links a:hover {
+    color: #C5A5F2;
+}
+
+.footer-bottom {
+    padding: 18px 0;
+    border-top: 1px solid #282130;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #817789;
+    font-size: 0.8rem;
+}
+/* Arrière-plan musical décoratif */
+
+main {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(145, 58, 210, 0.16),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 10% 80%,
+            rgba(111, 48, 160, 0.12),
+            transparent 30%
+        ),
+        #09080D;
+}
+
+/* Notes de musique en arrière-plan */
+
+main::before {
+    content: "♪   ♫       ♬";
+    position: absolute;
+    z-index: -1;
+    top: 12%;
+    right: -25px;
+    width: 42%;
+    color: rgba(196, 154, 255, 0.12);
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 1.8;
+    letter-spacing: 25px;
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+
+/* Ondes musicales lumineuses */
+
+main::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 20%;
+    right: -8%;
+    width: 48%;
+    height: 180px;
+    border-top: 2px solid rgba(168, 85, 247, 0.25);
+    border-radius: 50%;
+    transform: rotate(-12deg);
+    box-shadow:
+        0 -15px 0 -1px rgba(168, 85, 247, 0.12),
+        0 -30px 0 -1px rgba(168, 85, 247, 0.08),
+        0 -45px 0 -1px rgba(168, 85, 247, 0.05);
+    pointer-events: none;
+}
+
+/* Garder le contenu au-dessus des décorations */
+
+.artist-detail {
+    position: relative;
+    z-index: 1;
+}
