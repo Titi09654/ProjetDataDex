@@ -247,6 +247,48 @@ func dansListe(liste []string, valeur string) bool {
 
 }
 
+func paginer(liste []Morceau, page int, parPage int) ([]Morceau, int) {
+
+	if page < 1 {
+
+		page = 1
+
+	}
+
+	if parPage < 1 {
+
+		parPage = 10
+
+	}
+
+	nbPages := len(liste) / parPage
+
+	if len(liste)%parPage != 0 {
+
+		nbPages++
+
+	}
+
+	debut := (page - 1) * parPage
+
+	if debut >= len(liste) {
+
+		return []Morceau{}, nbPages
+
+	}
+
+	fin := debut + parPage
+
+	if fin > len(liste) {
+
+		fin = len(liste)
+
+	}
+
+	return liste[debut:fin], nbPages
+
+}
+
 func main() {
 
 	cle := os.Getenv("YOUTUBE_API_KEY")
@@ -265,36 +307,20 @@ func main() {
 
 	filtres := Filtres{
 
-		Artiste: "",
-
 		Pays: []string{},
-
-		Genre: "",
-
-		Style: "",
-
-		MotCle: "",
-
-		Annee: 0,
-
-		MinVues: 0,
 
 		TrierPar: "vues",
 	}
 
 	resultats := filtrerMusiques(catalogue, filtres)
 
-	if len(resultats) == 0 {
+	pageMusiques, nbPages := paginer(resultats, 1, 10)
 
-		fmt.Println("Aucun morceau trouvé")
+	fmt.Printf("Page 1 / %d\n", nbPages)
 
-		return
+	for _, m := range pageMusiques {
 
-	}
-
-	for _, m := range resultats {
-
-		fmt.Printf("- %s | %s | %s | %s | %d | %d vues\n", m.Titre, m.Artiste, m.Genre, m.Pays, m.Annee, m.Vues)
+		fmt.Printf("- %s | %s | %d vues\n", m.Titre, m.Pays, m.Vues)
 
 	}
 
