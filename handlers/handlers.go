@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"MusicDex/artists"
+	"MusicDex/filtres"
 	"MusicDex/recherches"
 	"MusicDex/wikipedia"
 	"MusicDex/yootube"
@@ -13,10 +14,9 @@ import (
 )
 
 type PageMusique struct {
-	Nom             string
-	Musique         []artists.Music
-	MusiquesSauvees []artists.Music
-	ID              int
+	Nom     string
+	Musique []artists.Music
+	ID      int
 }
 
 func ArtistMusic(w http.ResponseWriter, r *http.Request) {
@@ -31,11 +31,30 @@ func ArtistMusic(w http.ResponseWriter, r *http.Request) {
 	for _, artist := range artists.AllArtists {
 		if inte == artist.ID {
 			listMusic := yootube.MusicYoo(artist.Nom)
+			parametres := r.URL.Query()
+
+			minVues, _ := strconv.ParseUint(parametres.Get("minVues"), 10, 64)
+			var annees []int
+
+			for _, annee := range parametres["annees"] {
+				valeur, err := strconv.Atoi(annee)
+				if err != nil {
+					continue
+				}
+				annees = append(annees, valeur)
+			}
+			filtre := filtres.Filtres{
+				MotCle:  parametres.Get("motCle"),
+				Annees:  annees,
+				MinVues: uint(minVues),
+			}
+			listMusic = filtres.FiltreMusic(listMusic, filtre)
 			Music := PageMusique{
 				Nom:     artist.Nom,
 				Musique: listMusic,
 				ID:      artist.ID,
 			}
+
 			repo, err := template.ParseFiles("templates/MusiqueArtiste.html")
 			if err != nil {
 				http.Error(w, "Désolé nous avons rencontrer un problème lors du chargement.", http.StatusInternalServerError)

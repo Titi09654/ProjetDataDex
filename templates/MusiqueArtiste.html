@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet"  href="/statics/style4.css">
+    <link rel="stylesheet"  href="/statics/styleArtistMsc.css">
     <title>{{.Nom}} | Musique</title>
 </head>
 <body>
@@ -13,16 +13,36 @@
     </header>
     <main class="music-main">
         <h2 class="artist-title">{{.Nom}}</h2>
-        <section class="music-grid">
 
-            <form method="GET" action="/artist/music/recherche">
-            <input type="hidden" name="artistID" value="{{.ID}}">
-
-            <label for="titre">Rechercher une musique</label>
-            <input type="text" id="titre" name="q" placeholder="Nom de la musique" required>
-            <button type="submit">Rechercher</button>
+        <details class="filtres">
+            <summary>Filtres</summary>
+            <form method="GET" action="/artist/music/{{.ID}}">
+                <h3>Mot-clé</h3>
+                <input type="text" name="motCle" placeholder="Rechercher un titre">
+                <h3>Année de sortie</h3>
+                <label>
+                    <input type="checkbox" name="annees" value="2024"> 2024</label>
+                <label>
+                    <input type="checkbox" name="annees" value="2025"> 2025</label>
+                <label>
+                    <input type="checkbox" name="annees" value="2026"> 2026</label>
+                <h3>Nombre de vues minimum</h3>
+                <label>
+                    <input type="radio" name="minVues" value="100000"> 100 000</label>
+                <label>
+                    <input type="radio" name="minVues" value="500000"> 500 000</label>
+                <label>
+                    <input type="radio" name="minVues" value="1000000"> 1 million</label>
+                <button type="submit">Appliquer</button>
             </form>
-
+        </details>
+        <section class="music-grid">
+            <form method="GET" action="/artist/music/recherche">
+                <label for="titre">Rechercher une musique</label>
+                <input type="hidden" name="artistID" value="{{.ID}}">
+                <input type="text" id="titre" name="q" placeholder="Nom de la musique" required>
+                <button type="submit">Rechercher</button>
+            </form>
              {{range .Musique}}
             <article>
                 <h3>{{.Titre}}</h3>

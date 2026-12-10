@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="statics/style.css">
+    <link rel="stylesheet" href="/statics/styleCollections.css">
     <title>Collection</title>
 </head>
 <body>
@@ -19,6 +19,160 @@
         <a href="/" class="home-link">Accueil</a>
     </header>
     <main>
+        <form action="/collection" method="GET">
+            <details class="filter-panel">
+                <summary>Filtres</summary>
+            <h3>Nom de l'artiste</h3>
+            <input type="text" name="nom" placeholder="Rechercher un artiste">
+            <h3>Genre musical</h3>
+            <label>
+                <input type="checkbox" name="genre" value="Rap"> Rap
+            </label>
+            <label>
+                <input type="checkbox" name="genre" value="Pop"> Pop
+            </label>
+            <label>
+                <input type="checkbox" name="genre" value="R&B"> R&B
+            </label>
+            <label>
+                <input type="checkbox" name="genre" value="Afropop"> Afropop
+            </label>
+             <label>
+                <input type="checkbox" name="genre" value="Afrobeats"> Afrobeats
+            </label>
+             <label>
+                <input type="checkbox" name="genre" value="Amapiano"> Amapiano
+            </label>
+            <label>
+                <input type="checkbox" name="genre" value="Rap Chrétien">Rap Chrétien 
+            </label>
+             <label>
+                <input type="checkbox" name="genre" value="Bongo Flava"> Bongo Flava
+            </label>
+             <label>
+                <input type="checkbox" name="genre" value="Dancehall"> Dancehall
+            </label>
+             <label>
+                <input type="checkbox" name="genre" value="Drill"> Drill
+            </label>
+             <label>
+                <input type="checkbox" name="genre" value="Électro"> Électro
+            </label>
+             <label>
+                <input type="checkbox" name="genre" value="Grime"> Grime
+            </label>
+             <label>
+                <input type="checkbox" name="genre" value="Jazz"> Jazz
+            </label>
+             <label>
+                <input type="checkbox" name="genre" value="K-pop"> K-pop
+            </label>
+             <label>
+                <input type="checkbox" name="genre" value="Raï"> Raï
+            </label>
+             <label>
+                <input type="checkbox" name="genre" value="Reggaeton"> Reggaeton
+            </label>
+             <label>
+                <input type="checkbox" name="genre" value="Regional Mexicano"> Regional Mexicano
+            </label>
+             <label>
+                <input type="checkbox" name="genre" value="Rock"> Rock
+            </label>
+             <label>
+                <input type="checkbox" name="genre" value="Rumba"> Rumba
+            </label>
+            <h3>Nationalité</h3>
+            <label>
+                <input type="checkbox" name="nationalite" value="Française"> Française
+            </label>
+            <label>
+                <input type="checkbox" name="nationalite" value="Américaine"> Américaine
+            </label>
+            <label>
+               <input type="checkbox" name="nationalite" value="Britannique"> Britannique
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Algérienne"> Algérienne
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Australienne"> Australienne
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Belge"> Belge
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Belgo-congolaise"> Belgo-congolaise
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Brésilienne"> Brésilienne
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Canadienne"> Canadienne
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Colombienne"> Colombienne
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Congolaise"> Congolaise
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Cubaine"> Cubaine
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Espagnole">Espagnole
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Franco-congolaise"> Franco-congolaise
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Ghanéenne"> Ghanéenne
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Irlandaise"> Irlandaise
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Islandaise"> Islandaise
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Italienne"> Italienne
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Kényane"> Kényane
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Marocaine">Marocaine
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Mexicaine">Mexicaine
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Néerlandaise">Néerlandaise
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Nigériane">Nigériane
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Néo-zélandaise">Néo-zélandaise
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Portoricaine">Portoricaine
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Sud-africaine">Sud-africaine
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Sud-coréenne">Sud-coréenne
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Tanzanienne">Tanzanienne
+            </label>
+             <label>
+               <input type="checkbox" name="nationalite" value="Thaïlandaise">Thaïlandaise
+            </label>
+            <button type="submit">Appliquer</button>
+            </details>
+        </form>
         <div class="artists-container">
             {{range .}}
             <a href="/artist/{{.ID}}">

@@ -2,6 +2,7 @@ package main
 
 import (
 	"MusicDex/artists"
+	"MusicDex/filtres"
 	"MusicDex/handlers"
 	"MusicDex/recherches"
 	"fmt"
@@ -33,12 +34,19 @@ func Collection(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Nous avons rencontrez car la méthode utilisée n'est pas autorisée", http.StatusMethodNotAllowed)
 		return
 	}
+	parametres := r.URL.Query()
+
+	nom := parametres.Get("nom")
+	genres := parametres["genre"]
+	nationalites := parametres["nationalite"]
+	artistesFiltres := filtres.FiltreArtistes(artists.AllArtists, nom, genres, nationalites)
+
 	rep, err := template.ParseFiles("templates/collection.html")
 	if err != nil {
 		http.Error(w, "Nous avons rencontrez un problème pendant le chargement du templates", http.StatusInternalServerError)
 		return
 	}
-	err = rep.Execute(w, artists.AllArtists)
+	err = rep.Execute(w, artistesFiltres)
 	if err != nil {
 		http.Error(w, "Nous avons rencontrez un problème", http.StatusInternalServerError)
 		return

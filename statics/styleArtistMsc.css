@@ -266,3 +266,184 @@ header a:hover {
     font-size: 0.8rem;
 }
 
+/* FILTRE MUSIQUE */
+
+.filtres {
+    width: 100%;
+    margin: 25px 0 40px;
+    padding: 20px 25px;
+    background: rgba(20, 16, 27, 0.95);
+    border: 1px solid #493858;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* TITRE DÉPLIABLE */
+
+.filtres summary {
+    padding: 10px;
+    color: #C5A5F2;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.filtres summary:hover {
+    color: #D1BAF0;
+}
+
+.filtres[open] summary {
+    margin-bottom: 20px;
+    border-bottom: 1px solid #493858;
+}
+
+/* FORMULAIRE INTÉRIEUR */
+
+.filtres form {
+    padding: 10px;
+}
+
+.filtres h3 {
+    margin: 25px 0 15px;
+    padding-bottom: 8px;
+    color: #C5A5F2;
+    font-size: 1.2rem;
+    border-bottom: 1px solid #493858;
+}
+
+/* CHAMP DE RECHERCHE */
+
+.filtres input[type="text"] {
+    width: 100%;
+    max-width: 400px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+    background: #100D16;
+    color: white;
+    border: 1px solid #493858;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.filtres input[type="text"]:focus {
+    border-color: #C5A5F2;
+    box-shadow: 0 0 10px rgba(197, 165, 242, 0.2);
+}
+
+/* CHOIX DES FILTRES */
+
+.filtres label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 7px 15px 7px 0;
+    padding: 8px 12px;
+    color: #E8DDF5;
+    background: #191421;
+    border: 1px solid #33283F;
+    border-radius: 7px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.filtres label:hover {
+    background: #2B2038;
+    border-color: #B99AE0;
+}
+
+/* CASES ET BOUTONS RADIO */
+
+.filtres input[type="checkbox"],
+.filtres input[type="radio"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #B99AE0;
+    cursor: pointer;
+}
+
+/* BOUTON APPLIQUER */
+
+.filtres button {
+    display: block;
+    margin-top: 25px;
+    padding: 13px 30px;
+    background: #B99AE0;
+    color: #17101F;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.filtres button:hover {
+    background: #D1BAF0;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(185, 154, 224, 0.2);
+}
+
+/* RECHERCHE DE MUSIQUE */
+
+.music-grid > form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    margin-bottom: 35px;
+    padding: 25px;
+    background: rgba(20, 16, 27, 0.95);
+    border: 1px solid #493858;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.music-grid > form label {
+    width: 100%;
+    color: #C5A5F2;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.music-grid > form input[type="text"] {
+    flex: 1;
+    min-width: 200px;
+    padding: 13px 16px;
+    background: #100D16;
+    color: white;
+    border: 1px solid #493858;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.music-grid > form input[type="text"]:focus {
+    border-color: #C5A5F2;
+    box-shadow: 0 0 10px rgba(197, 165, 242, 0.2);
+}
+
+.music-grid > form button {
+    padding: 13px 25px;
+    background: #B99AE0;
+    color: #17101F;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.music-grid > form button:hover {
+    background: #D1BAF0;
+    transform: translateY(-2px);
+}
+
+
+

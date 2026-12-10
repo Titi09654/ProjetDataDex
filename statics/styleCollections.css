@@ -311,3 +311,118 @@ footer {
     text-decoration: none;
     color: inherit;
 }
+/* FILTRE DÉPLIABLE */
+
+main form {
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.filter-panel {
+    width: 100%;
+    padding: 20px 25px;
+    background: rgba(20, 16, 27, 0.95);
+    border: 1px solid #493858;
+    border-radius: 12px;
+}
+
+.filter-panel summary {
+    color: #C5A5F2;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.filter-panel[open] summary {
+    margin-bottom: 20px;
+    border-bottom: 1px solid #493858;
+}
+
+.filter-panel summary:hover {
+    color: #D1BAF0;
+}
+
+/* CONTENU INTÉRIEUR DU FILTRE */
+
+.filter-panel h3 {
+    margin: 25px 0 15px;
+    padding-bottom: 8px;
+    color: #C5A5F2;
+    font-size: 1.2rem;
+    border-bottom: 1px solid #493858;
+}
+
+/* CHAMP DE RECHERCHE */
+
+.filter-panel input[type="text"] {
+    width: 100%;
+    max-width: 400px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+    background: #100D16;
+    color: white;
+    border: 1px solid #493858;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+.filter-panel input[type="text"]:focus {
+    border-color: #C5A5F2;
+    box-shadow: 0 0 10px rgba(197, 165, 242, 0.2);
+}
+
+/* CHOIX DES FILTRES */
+
+.filter-panel label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 7px 15px 7px 0;
+    padding: 8px 12px;
+    color: #E8DDF5;
+    background: #191421;
+    border: 1px solid #33283F;
+    border-radius: 7px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.filter-panel label:hover {
+    background: #2B2038;
+    border-color: #B99AE0;
+}
+
+/* CASES À COCHER */
+
+.filter-panel input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #B99AE0;
+    cursor: pointer;
+}
+
+/* BOUTON APPLIQUER */
+
+.filter-panel button {
+    display: block;
+    margin-top: 25px;
+    padding: 13px 30px;
+    background: #B99AE0;
+    color: #17101F;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.filter-panel button:hover {
+    background: #D1BAF0;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(185, 154, 224, 0.2);
+}

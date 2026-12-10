@@ -9,18 +9,35 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"strconv"
 	"strings"
+	"time"
 )
 
 type YootubeReponse struct {
-	Id      Id      `json:"id"`
-	Snippet Snippet `json:"snippet"`
+	Id         Id         `json:"id"`
+	Snippet    Snippet    `json:"snippet"`
+	Statistics Statistics `json:"statistics"`
 }
+
+type Statistics struct {
+	NombreVues string `json:"viewCount"`
+}
+type VideoStats struct {
+	ID         string     `json:"id"`
+	Statistics Statistics `json:"statistics"`
+}
+
+type InformationStats struct {
+	Info []VideoStats `json:"items"`
+}
+
 type Id struct {
 	VideoID string `json:"videoId"`
 }
 type Snippet struct {
-	Title string `json:"title"`
+	Title           string    `json:"title"`
+	DateSortieMusic time.Time `json:"publishedAt"`
 }
 type InformationYootube struct {
 	Info []YootubeReponse `json:"items"`
@@ -64,7 +81,7 @@ func MusicYoo(Nom string) []artists.Music {
 		return nil
 	}
 
-	requeteURL := fmt.Sprintf("https://www.googleapis.com/youtube/v3/search?part=snippet&older=date&type=video&channelId=%s&key=%s&maxResults=50", Rech, apiKey)
+	requeteURL := fmt.Sprintf("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&channelId=%s&key=%s&maxResults=50", Rech, apiKey)
 
 	req, err := http.NewRequest("GET", requeteURL, nil)
 	if err != nil {
@@ -95,10 +112,63 @@ func MusicYoo(Nom string) []artists.Music {
 	var Musique []artists.Music
 	for _, YootubeReponse := range yootb.Info {
 		nouvelleMusique := artists.Music{
-			Titre:   YootubeReponse.Snippet.Title,
-			VideoID: YootubeReponse.Id.VideoID,
+			Titre:           YootubeReponse.Snippet.Title,
+			VideoID:         YootubeReponse.Id.VideoID,
+			DateSortieMusic: YootubeReponse.Snippet.DateSortieMusic,
 		}
 		Musique = append(Musique, nouvelleMusique)
+	}
+	var Stats InformationStats
+	var ids string
+	var videoIDs []string
+
+	for _, musique := range Musique {
+		videoIDs = append(videoIDs, musique.VideoID)
+	}
+	ids = strings.Join(videoIDs, ",")
+	requetesURL := fmt.Sprintf("https://www.googleapis.com/youtube/v3/videos?part=statistics&id=%s&key=%s", ids, apiKey)
+	reqStats, err := http.NewRequest("GET", requetesURL, nil)
+	if err != nil {
+		fmt.Println(err)
+		return nil
+	}
+	respStats, err := http.DefaultClient.Do(reqStats)
+	if err != nil {
+		fmt.Println(err)
+		return nil
+	}
+	defer respStats.Body.Close()
+
+	if respStats.StatusCode != http.StatusOK {
+		fmt.Println(respStats.Status)
+		return nil
+	}
+	bodyStats, err := io.ReadAll(respStats.Body)
+	if err != nil {
+		fmt.Println(err)
+		return nil
+	}
+	err = json.Unmarshal(bodyStats, &Stats)
+	if err != nil {
+		fmt.Println(err)
+		return nil
+	}
+	for _, stat := range Stats.Info {
+		for i := range Musique {
+
+			if Musique[i].VideoID == stat.ID {
+				nombreVues, err := strconv.ParseUint(stat.Statistics.NombreVues, 10, 64)
+
+				if err != nil {
+					fmt.Println(err)
+					continue
+				}
+
+				Musique[i].NombreVues = uint(nombreVues)
+				break
+			}
+
+		}
 	}
 	return Musique
 }
@@ -132,7 +202,6 @@ func RechercheChaineArtiste(Nom string) string {
 	var apiKey string
 
 	for lecture.Scan() {
-
 		ligne := lecture.Text()
 		parties := strings.Split(ligne, "=")
 		if parties[0] == "YOUTUBE_API_KEY" {
