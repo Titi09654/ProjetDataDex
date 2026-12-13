@@ -1,0 +1,452 @@
+
+/* =========================
+   VARIABLES ET RESET
+========================= */
+
+:root {
+    --background: #0d0b14;
+    --surface: #17131f;
+    --surface-light: #211a2c;
+    --cream: #f5eee4;
+    --orange: #ff7148;
+    --coral: #ff496c;
+    --purple: #a855f7;
+    --cyan: #45d5d0;
+    --muted: #b6adbd;
+    --border: rgba(255,255,255,0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, Helvetica, sans-serif;
+    background:
+        radial-gradient(circle at 15% 10%, rgba(168,85,247,0.13), transparent 30%),
+        radial-gradient(circle at 90% 35%, rgba(255,113,72,0.09), transparent 28%),
+        var(--background);
+    color: var(--cream);
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.about-header {
+    width: 100%;
+    padding: 20px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(13,11,20,0.85);
+}
+
+.about-header img {
+    width: 145px;
+    height: auto;
+    object-fit: contain;
+}
+
+.about-header nav a {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #ff7148;
+    color: #f5eee4;
+    text-decoration: none;
+    font-weight: 700;
+    border: 1px solid #ff7148;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    background: linear-gradient(110deg, var(--orange), var(--coral));
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 25px rgba(255, 91, 93, 0.2);
+    transition: 0.3s;
+}
+
+.about-header nav a:hover {
+    color: #ff7148;
+    background: rgba(255, 113, 72, 0.12);
+    box-shadow: 0 0 12px rgba(255, 113, 72, 0.3);
+}
+
+/* =========================
+   CONTENU PRINCIPAL
+========================= */
+
+.about-main {
+    width: 88%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 70px 0;
+}
+
+/* =========================
+   INTRODUCTION
+========================= */
+
+.about-hero {
+    text-align: center;
+    padding: 75px 20px 85px;
+}
+
+.about-label {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.about-hero h1 {
+    margin-bottom: 22px;
+    font-size: clamp(42px, 7vw, 75px);
+    font-weight: 900;
+    letter-spacing: -3px;
+}
+
+.about-hero h1 span {
+    background: linear-gradient(110deg, var(--orange), var(--coral), var(--purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.about-hero p {
+    max-width: 650px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* =========================
+   PRESENTATION
+========================= */
+
+.about-presentation {
+    margin-bottom: 85px;
+    padding: 40px;
+    background: rgba(25,19,34,0.8);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.about-presentation h2,
+.about-features > h2,
+.about-faq > h2,
+.about-conclusion h2 {
+    margin-bottom: 25px;
+    font-size: 27px;
+    font-weight: 900;
+}
+
+.about-presentation h2 {
+    color: var(--orange);
+}
+
+.about-presentation p {
+    margin-bottom: 17px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.about-presentation p:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================
+   FONCTIONNALITÉS
+========================= */
+
+.about-features {
+    margin-bottom: 100px;
+}
+
+.about-features > h2 {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.features-grid article {
+    min-height: 180px;
+    padding: 27px 22px;
+    background: linear-gradient(145deg, var(--surface-light), var(--surface));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: 0.3s;
+}
+
+.features-grid article:hover {
+    transform: translateY(-7px);
+    border-color: var(--purple);
+    box-shadow: 0 12px 30px rgba(168,85,247,0.12);
+}
+
+.features-grid h3 {
+    margin-bottom: 15px;
+    color: var(--orange);
+    font-size: 18px;
+}
+
+.features-grid p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =========================
+   FAQ
+========================= */
+
+.about-faq {
+    margin-bottom: 100px;
+}
+
+.about-faq > h2 {
+    margin-bottom: 35px;
+    font-size: 32px;
+}
+
+.about-faq .about-label {
+    margin-bottom: 12px;
+}
+
+.about-faq details {
+    margin-bottom: 15px;
+    background: rgba(25,19,34,0.88);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.about-faq details[open] {
+    border-color: rgba(168,85,247,0.6);
+}
+
+.about-faq summary {
+    position: relative;
+    padding: 22px 60px 22px 25px;
+    color: var(--cream);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.6;
+    cursor: pointer;
+    list-style: none;
+}
+
+.about-faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.about-faq summary::after {
+    content: "+";
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--orange);
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.about-faq details[open] summary::after {
+    content: "−";
+}
+
+.about-faq summary:hover {
+    background: rgba(168,85,247,0.1);
+}
+
+.about-faq details p {
+    padding: 0 25px 18px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.about-faq details p:last-child {
+    padding-bottom: 25px;
+}
+
+/* =========================
+   CONCLUSION
+========================= */
+
+.about-conclusion {
+    padding: 55px 35px;
+    text-align: center;
+    background:
+        linear-gradient(120deg, rgba(255,113,72,0.10), rgba(168,85,247,0.13)),
+        var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+}
+
+.about-conclusion h2 {
+    color: var(--orange);
+}
+
+.about-conclusion p {
+    max-width: 700px;
+    margin: 0 auto 20px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.about-conclusion .about-signature {
+    margin-top: 30px;
+    margin-bottom: 0;
+    color: var(--cream);
+    font-size: 17px;
+    font-weight: 900;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    width: 100%;
+    padding: 40px 6% 20px;
+
+    background: #100d18;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-content {
+    text-align: center;
+}
+
+.footer-content h2 {
+    margin-bottom: 13px;
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    background: linear-gradient(
+        90deg,
+        var(--orange),
+        var(--purple),
+        var(--cyan)
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.footer-content p {
+    margin-bottom: 23px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 35px;
+    margin-bottom: 27px;
+}
+
+.footer-links a {
+    color: var(--cream);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--orange);
+}
+
+.footer-bottom {
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #827a8e;
+    font-size: 12px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-main {
+        width: 92%;
+    }
+}
+
+@media (max-width: 600px) {
+    .about-header {
+        flex-direction: column;
+    }
+
+    .about-header nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .about-hero {
+        padding: 50px 10px;
+    }
+
+    .about-hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .about-presentation {
+        padding: 25px;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-faq summary {
+        font-size: 13px;
+        padding: 18px 50px 18px 18px;
+    }
+
+    .about-conclusion {
+        padding: 35px 20px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

@@ -1,0 +1,582 @@
+
+/* =========================================
+   MUSICDEX — SEARCH EXPERIENCE
+========================================= */
+
+:root {
+    --background: #0d0b14;
+    --surface: #17131f;
+    --surface-light: #211a2c;
+    --cream: #f5eee4;
+    --orange: #ff7148;
+    --coral: #ff496c;
+    --purple: #a855f7;
+    --cyan: #45d5d0;
+    --muted: #b6adbd;
+    --border: rgba(255,255,255,0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--cream);
+    overflow-x: hidden;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+    width: 100%;
+    min-height: 95px;
+    padding: 12px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: relative;
+    z-index: 5;
+
+    background: #100d18;
+    border-bottom: 1px solid var(--border);
+}
+
+header img {
+    width: 145px;
+    height: 75px;
+    object-fit: contain;
+}
+
+header a {
+    padding: 14px 26px;
+    border-radius: 30px;
+
+    background: linear-gradient(110deg, var(--orange), var(--coral));
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+
+    box-shadow: 0 5px 25px rgba(255,91,93,0.2);
+    transition: 0.3s;
+}
+
+header a::after {
+    content: " ↗";
+}
+
+header a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(255,91,93,0.4);
+}
+
+/* =========================================
+   MAIN — AMBIANCE IMMERSIVE
+========================================= */
+
+main {
+    position: relative;
+    isolation: isolate;
+    flex: 1;
+    width: 100%;
+    padding: 75px 6% 90px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 5% 10%, rgba(168,85,247,0.25), transparent 38%),
+        radial-gradient(ellipse at 95% 15%, rgba(255,113,72,0.19), transparent 38%),
+        radial-gradient(ellipse at 50% 100%, rgba(69,213,208,0.09), transparent 45%),
+        linear-gradient(145deg, #171020, #0d0b14 65%);
+}
+
+main::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+
+    background:
+        linear-gradient(110deg, transparent 10%, rgba(255,255,255,0.025) 50%, transparent 90%),
+        radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.18) 100%);
+}
+
+/* =========================================
+   BARRE DE RECHERCHE
+========================================= */
+
+main > form {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto 75px;
+    padding: 35px;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+
+    background: rgba(25,19,34,0.85);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 22px;
+    border-top: 3px solid transparent;
+    border-image: linear-gradient(
+        90deg,
+        var(--orange),
+        var(--coral),
+        var(--purple),
+        var(--cyan)
+    ) 1;
+
+    box-shadow: 0 20px 55px rgba(0,0,0,0.3);
+    backdrop-filter: blur(15px);
+}
+
+main > form label {
+    width: 100%;
+    margin-bottom: 5px;
+
+    color: var(--cream);
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+}
+
+main > form input {
+    flex: 1;
+    min-width: 180px;
+    height: 55px;
+    padding: 0 20px;
+
+    background: #100d18;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+
+    color: var(--cream);
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+main > form input::placeholder {
+    color: #827a8e;
+}
+
+main > form input:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 20px rgba(168,85,247,0.2);
+}
+
+main > form button {
+    height: 55px;
+    padding: 0 28px;
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        110deg,
+        var(--orange),
+        var(--coral),
+        var(--purple)
+    );
+
+    color: white;
+    font-size: 13px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+
+    cursor: pointer;
+    box-shadow: 0 6px 22px rgba(255,91,93,0.22);
+    transition: 0.3s;
+}
+
+main > form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(168,85,247,0.35);
+    filter: brightness(1.12);
+}
+
+/* =========================================
+   TITRES DES RÉSULTATS
+========================================= */
+
+main > h2 {
+    margin-bottom: 15px;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+main > h2 + p {
+    display: inline-block;
+    margin-bottom: 45px;
+    padding: 10px 18px;
+
+    background: rgba(168,85,247,0.13);
+    border: 1px solid rgba(168,85,247,0.35);
+    border-radius: 30px;
+
+    color: var(--cyan);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+main > h3 {
+    margin: 35px 0 22px;
+    padding-left: 15px;
+
+    border-left: 4px solid var(--orange);
+    color: var(--cream);
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+}
+
+/* =========================================
+   RÉSULTATS ARTISTES
+========================================= */
+
+.artistes-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 25px;
+    margin-bottom: 55px;
+}
+
+.artiste-card {
+    position: relative;
+    overflow: hidden;
+    padding: 10px;
+
+    background: linear-gradient(145deg, #211a2c, #15111d);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+
+    box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+    transition: 0.35s;
+}
+
+.artiste-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        var(--orange),
+        var(--coral),
+        var(--purple),
+        var(--cyan)
+    );
+
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.artiste-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(168,85,247,0.5);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.4),
+                0 0 25px rgba(168,85,247,0.08);
+}
+
+.artiste-card:hover::before {
+    opacity: 1;
+}
+
+.artiste-card a {
+    display: block;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.artiste-card img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 10px;
+    transition: transform 0.5s, filter 0.4s;
+}
+
+.artiste-card:hover img {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+.artiste-card p {
+    padding: 15px 7px 8px;
+    color: var(--cream);
+    font-size: 17px;
+    font-weight: 800;
+    transition: 0.3s;
+}
+
+.artiste-card:hover p {
+    color: var(--cyan);
+}
+
+/* =========================================
+   ARTISTE ABSENT
+========================================= */
+
+.artiste-absent {
+    grid-column: 1 / -1;
+    padding: 35px;
+    text-align: center;
+
+    background: rgba(255,113,72,0.07);
+    border: 1px solid rgba(255,113,72,0.3);
+    border-left: 4px solid var(--orange);
+    border-radius: 15px;
+}
+
+.artiste-absent h3 {
+    margin: 0 0 12px;
+    padding: 0;
+    border: none;
+    color: var(--orange);
+    font-size: 19px;
+}
+
+.artiste-absent p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   RÉSULTATS MUSIQUES
+========================================= */
+
+.musiques-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.musique-card {
+    min-width: 0;
+    padding: 15px;
+    overflow: hidden;
+
+    background: linear-gradient(145deg, #211a2c, #15111d);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+
+    box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+    transition: 0.3s;
+}
+
+.musique-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(69,213,208,0.5);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.35),
+                0 0 22px rgba(69,213,208,0.07);
+}
+
+.musique-card p {
+    min-height: 42px;
+    margin-bottom: 12px;
+    color: var(--cream);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.musique-card iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 10px;
+    background: #08060d;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 900px) {
+    main {
+        padding: 55px 5% 70px;
+    }
+
+    .artistes-container {
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    }
+}
+
+@media screen and (max-width: 600px) {
+    header {
+        min-height: 80px;
+        padding: 10px 4%;
+        gap: 10px;
+    }
+
+    header img {
+        width: 95px;
+        height: 55px;
+    }
+
+    header a {
+        padding: 11px 13px;
+        font-size: 10px;
+    }
+
+    main {
+        padding: 40px 5% 60px;
+    }
+
+    main > form {
+        padding: 22px 17px;
+        margin-bottom: 50px;
+        border-radius: 16px;
+    }
+
+    main > form label {
+        font-size: 21px;
+    }
+
+    main > form input {
+        width: 100%;
+        flex-basis: 100%;
+        height: 50px;
+    }
+
+    main > form button {
+        width: 100%;
+        height: 49px;
+    }
+
+    main > h3 {
+        font-size: 20px;
+    }
+
+    .artistes-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .artiste-card {
+        padding: 7px;
+        border-radius: 12px;
+    }
+
+    .artiste-card img {
+        height: 165px;
+    }
+
+    .artiste-card p {
+        padding: 11px 5px 6px;
+        font-size: 14px;
+    }
+
+    .musiques-container {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .musique-card {
+        padding: 11px;
+    }
+
+    .artiste-absent {
+        padding: 25px 17px;
+    }
+}
+.footer {
+    width: 100%;
+    padding: 40px 6% 20px;
+
+    background: #100d18;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-content {
+    text-align: center;
+}
+
+.footer-content h2 {
+    margin-bottom: 13px;
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    background: linear-gradient(
+        90deg,
+        var(--orange),
+        var(--purple),
+        var(--cyan)
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.footer-content p {
+    margin-bottom: 23px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 35px;
+    margin-bottom: 27px;
+}
+
+.footer-links a {
+    color: var(--cream);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--orange);
+}
+
+.footer-bottom {
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #827a8e;
+    font-size: 12px;
+}

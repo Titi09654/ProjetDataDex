@@ -1,0 +1,436 @@
+
+/* =========================================
+   MUSICDEX — FAVORIS
+========================================= */
+
+:root {
+    --background: #0d0b14;
+    --surface: #17131f;
+    --surface-light: #211a2c;
+    --cream: #f5eee4;
+    --orange: #ff7148;
+    --coral: #ff496c;
+    --purple: #a855f7;
+    --cyan: #45d5d0;
+    --muted: #b6adbd;
+    --border: rgba(255,255,255,0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--cream);
+    overflow-x: hidden;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+    min-height: 105px;
+    padding: 12px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    background: #100d18;
+    border-bottom: 1px solid var(--border);
+}
+
+header img {
+    width: 145px;
+    height: 75px;
+    object-fit: contain;
+}
+
+header h1 {
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(
+        100deg,
+        var(--orange),
+        var(--coral),
+        var(--purple),
+        var(--cyan)
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+header a {
+    padding: 14px 22px;
+    border-radius: 30px;
+
+    background: linear-gradient(110deg, var(--orange), var(--coral));
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+
+    box-shadow: 0 5px 22px rgba(255,91,93,0.2);
+    transition: 0.3s;
+}
+
+header a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(255,91,93,0.4);
+}
+
+/* =========================================
+   MAIN
+========================================= */
+
+main {
+    position: relative;
+    isolation: isolate;
+    flex: 1;
+    width: 100%;
+    padding: 65px 6% 85px;
+
+    background:
+        radial-gradient(ellipse at 5% 10%, rgba(168,85,247,0.23), transparent 38%),
+        radial-gradient(ellipse at 95% 15%, rgba(255,113,72,0.17), transparent 38%),
+        radial-gradient(ellipse at 50% 100%, rgba(69,213,208,0.09), transparent 45%),
+        linear-gradient(145deg, #171020, #0d0b14 65%);
+}
+
+/* =========================================
+   GRILLE DES ARTISTES
+========================================= */
+
+.artists-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 27px;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   CARTE ARTISTE
+========================================= */
+
+.artist-card {
+    position: relative;
+    overflow: hidden;
+    padding: 12px;
+
+    background: linear-gradient(145deg, #211a2c, #15111d);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 17px;
+
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+}
+
+.artist-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        var(--orange),
+        var(--coral),
+        var(--purple),
+        var(--cyan)
+    );
+
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.artist-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(168,85,247,0.5);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.4),
+                0 0 25px rgba(168,85,247,0.08);
+}
+
+.artist-card:hover::before {
+    opacity: 1;
+}
+
+/* Lien et photo */
+
+.artist-card > a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+    border-radius: 11px;
+}
+
+.artist-card img {
+    display: block;
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    object-position: center;
+    background: #100d18;
+    border-radius: 11px;
+    transition: transform 0.45s, filter 0.35s;
+}
+
+.artist-card:hover img {
+    transform: scale(1.035);
+    filter: brightness(1.1);
+}
+
+/* Nom de l'artiste */
+
+.artist-card h2 {
+    padding: 17px 7px 10px;
+    color: var(--cream);
+    font-size: 19px;
+    font-weight: 900;
+    transition: color 0.3s;
+}
+
+.artist-card:hover h2 {
+    color: var(--cyan);
+}
+
+/* Genre et nationalité */
+
+.artist-card > p {
+    padding: 4px 7px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.artist-card > p:first-of-type {
+    color: var(--orange);
+    font-weight: 700;
+}
+
+/* =========================================
+   BOUTON RETIRER DES FAVORIS
+========================================= */
+
+.artist-card form {
+    margin-top: 17px;
+    padding: 0 7px 7px;
+}
+
+.artist-card button {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+
+    background: rgba(255,73,108,0.1);
+    border: 1px solid rgba(255,73,108,0.4);
+    border-radius: 10px;
+
+    color: #ff8298;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.artist-card button:hover {
+    background: linear-gradient(110deg, var(--coral), #d92e62);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 5px 20px rgba(255,73,108,0.25);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   MESSAGE FAVORIS VIDE
+========================================= */
+
+main > p {
+    max-width: 650px;
+    margin: 70px auto;
+    padding: 35px 25px;
+
+    background: rgba(25,19,34,0.85);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-top: 3px solid var(--orange);
+    border-radius: 16px;
+
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+    text-align: center;
+}
+/* =========================================
+   FOOTER — STYLE COMMUN MUSICDEX
+========================================= */
+.footer {
+    width: 100%;
+    padding: 40px 6% 20px;
+
+    background: #100d18;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-content {
+    text-align: center;
+}
+
+.footer-content h2 {
+    margin-bottom: 13px;
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    background: linear-gradient(
+        90deg,
+        var(--orange),
+        var(--purple),
+        var(--cyan)
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.footer-content p {
+    margin-bottom: 23px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 35px;
+    margin-bottom: 27px;
+}
+
+.footer-links a {
+    color: var(--cream);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--orange);
+}
+
+.footer-bottom {
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #827a8e;
+    font-size: 12px;
+}
+
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 750px) {
+    header {
+        padding: 12px 4%;
+        gap: 12px;
+    }
+
+    header img {
+        width: 95px;
+        height: 60px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    header a {
+        padding: 11px 13px;
+        font-size: 10px;
+    }
+
+    main {
+        padding: 45px 5% 60px;
+    }
+
+    .artists-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .artist-card {
+        padding: 8px;
+        border-radius: 13px;
+    }
+
+    .artist-card img {
+        height: 185px;
+    }
+
+    .artist-card h2 {
+        padding: 12px 5px 7px;
+        font-size: 15px;
+    }
+
+    .artist-card > p {
+        padding: 3px 5px;
+        font-size: 11px;
+    }
+
+    .artist-card form {
+        padding: 0 4px 5px;
+    }
+
+    .artist-card button {
+        font-size: 10px;
+        padding: 9px 5px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media screen and (max-width: 380px) {
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .artists-container {
+        grid-template-columns: 1fr;
+    }
+
+    .artist-card img {
+        height: 240px;
+    }
+}
+
