@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/statics/style_favoris.css">
+    <title>Mes favoris | MusicDex</title>
+</head>
+<body>
+    <header>
+        <img src="static/Logo .png" alt="logo">
+
+        <h1>Mes favoris</h1>
+        <a href="/collection">Retour à la collection</a>
+    </header>
+    <main>
+        {{if .Artistes}}
+            <div class="artists-container">
+                {{range .Artistes}}
+                    <article class="artist-card">
+                        <a href="/artist/{{.ID}}">
+                            <img src="{{.Photo}}" alt="{{.Nom}}">
+                            <h2>{{.Nom}}</h2>
+                        </a>
+                        <p>{{.Genre}}</p>
+                        <p>{{.Nationnalite}}</p>
+                        <form action="/favoris/retirer" method="POST">
+                            <input type="hidden" name="id" value="{{.ID}}">
+                            <button type="submit">Retirer des favoris</button>
+                        </form>
+                    </article>
+                {{end}}
+            </div>
+        {{else}}
+            <p>Tu n'as pas encore ajouté d'artistes à tes favoris.</p>
+        {{end}}
+    </main>
+    <footer class="footer">
+        <div class="footer-content">
+            <h2>MusicDex</h2>
+
+            <p>Explore, découvre et retrouve tes artistes préférés.</p>
+
+            <nav class="footer-links">
+                <a href="/">Accueil</a>
+                <a href="/collection">Ma collection</a>
+            </nav>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 MusicDex — Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+</html>

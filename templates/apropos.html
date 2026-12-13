@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="statics/styleÀpropos.css">
+    <title>À propos | MusicDex</title>
+</head>
+<body>
+
+    <header class="about-header">
+        <a href="/">
+            <img src="/static/Logo .png" alt="Logo MusicDex">
+        </a>
+
+        <nav>
+            <a href="/">Accueil</a>
+        </nav>
+    </header>
+
+    <main class="about-main">
+
+        <section class="about-hero">
+            <span class="about-label">NOTRE PROJET</span>
+            <h1>Derrière <span>MusicDex</span></h1>
+            <p>
+                Découvrez l'histoire du projet, les fonctionnalités développées
+                et les enseignements tirés de cette expérience.
+            </p>
+        </section>
+
+        <section class="about-presentation">
+            <h2>Qu'est-ce que MusicDex ?</h2>
+            <p>
+                MusicDex est un projet de développement web consacré à la
+                découverte musicale. Il permet d'explorer une collection
+                d'artistes, de consulter leurs informations, de rechercher
+                des musiques et de conserver ses artistes préférés.
+            </p>
+            <p>
+                Réalisé dans un cadre pédagogique, ce projet m'a permis
+                de mettre en pratique le langage Go, la manipulation
+                de données, l'utilisation d'API et la création d'une
+                application web.
+            </p>
+        </section>
+
+        <section class="about-features">
+            <h2>Les fonctionnalités du projet</h2>
+
+            <div class="features-grid">
+                <article>
+                    <h3>Collection</h3>
+                    <p>Explorer une sélection d'artistes de différents horizons.</p>
+                </article>
+
+                <article>
+                    <h3>Recherche</h3>
+                    <p>Retrouver facilement des artistes et des musiques.</p>
+                </article>
+
+                <article>
+                    <h3>Filtres</h3>
+                    <p>Affiner les résultats selon plusieurs critères.</p>
+                </article>
+
+                <article>
+                    <h3>Favoris</h3>
+                    <p>Ajouter et retirer des artistes de sa liste de favoris.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="about-faq">
+            <span class="about-label">RETOUR D'EXPÉRIENCE</span>
+            <h2>Les coulisses du développement</h2>
+
+            <details>
+                <summary>1. Quelle a été votre principale difficulté et comment l'avez-vous surmontée ?</summary>
+                <p>
+                    Ma principale difficulté a été de comprendre l'organisation
+                    d'un projet web en Go et de faire communiquer les différentes
+                    parties de l'application.
+                </p>
+                <p>
+                    Au début, j'avais du mal à comprendre le rôle des handlers,
+                    des structures et des templates HTML. Pour progresser,
+                    j'ai organisé mon projet en plusieurs packages afin de
+                    séparer les responsabilités et j'ai appris progressivement
+                    à transmettre les données de Go vers les pages HTML.
+                </p>
+            </details>
+
+            <details>
+                <summary>2. De quelle fonctionnalité êtes-vous le plus fier et comment l'avez-vous implémentée ?</summary>
+                <p>
+                    La fonctionnalité dont je suis le plus fier est le système
+                    de favoris. Elle permet aux visiteurs d'ajouter des artistes
+                    à une liste et de les retirer lorsqu'ils le souhaitent.
+                </p>
+                <p>
+                    J'ai utilisé un fichier JSON pour enregistrer les identifiants
+                    des artistes favoris. La page dédiée lit ensuite ces
+                    identifiants pour retrouver les artistes dans la collection
+                    principale.
+                </p>
+            </details>
+
+            <details>
+                <summary>3. Qu'avez-vous appris sur les API et sur Go, et quelles ressources vous ont le plus aidé ?</summary>
+                <p>
+                    Ce projet m'a permis d'apprendre à envoyer des requêtes HTTP,
+                    à récupérer des réponses JSON et à exploiter des données
+                    provenant de services externes.
+                </p>
+                <p>
+                    J'ai également progressé en Go grâce aux structures,
+                    aux slices, aux fonctions, aux packages, aux handlers HTTP
+                    et aux templates HTML. Les documentations officielles
+                    et les exemples pratiques m'ont particulièrement aidé.
+                </p>
+            </details>
+
+            <details>
+                <summary>4. Que feriez-vous différemment si c'était à refaire ?</summary>
+                <p>
+                    Si je devais recommencer, je prendrais davantage de temps
+                    pour concevoir l'architecture du projet avant de commencer
+                    le développement.
+                </p>
+                <p>
+                    Je préparerais plus précisément les packages, les structures
+                    de données et les routes. Je mettrais aussi en place des
+                    tests plus tôt afin de détecter les erreurs plus facilement.
+                </p>
+            </details>
+        </section>
+
+        <section class="about-conclusion">
+            <h2>Une expérience enrichissante</h2>
+            <p>
+                MusicDex représente une expérience d'apprentissage qui m'a
+                permis de découvrir les différentes étapes de réalisation
+                d'une application web.
+            </p>
+            <p class="about-signature">
+                Explorez les artistes. Découvrez leur univers. Vivez la musique.
+            </p>
+        </section>
+
+    </main>
+    <footer class="footer">
+        <div class="footer-content">
+
+            <h2>MusicDex</h2>
+
+            <p>Explore, découvre et retrouve tes artistes préférés.</p>
+
+            <nav class="footer-links">
+                <a href="/">Accueil</a>
+                <a href="/collection">Ma collection</a>
+            </nav>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 MusicDex — Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -2,12 +2,14 @@ package handlers
 
 import (
 	"MusicDex/artists"
+	"MusicDex/favoris"
 	"MusicDex/filtres"
 	"MusicDex/recherches"
 	"MusicDex/wikipedia"
 	"MusicDex/yootube"
 	"fmt"
 	"html/template"
+	"log"
 	"net/http"
 	"strconv"
 	"strings"
@@ -145,4 +147,52 @@ func RechercheMusic(w http.ResponseWriter, r *http.Request) {
 	}
 
 	http.Error(w, "Artiste introuvable", http.StatusNotFound)
+}
+
+func AjouterFavoriHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "Méthode non autorisée", http.StatusMethodNotAllowed)
+		return
+	}
+	id, err := strconv.Atoi(r.FormValue("id"))
+	if err != nil {
+		http.Error(w, "Identifiant invalide", http.StatusBadRequest)
+		return
+	}
+	existe := false
+
+	for _, artiste := range artists.AllArtists {
+		if artiste.ID == id {
+			existe = true
+			break
+		}
+	}
+	if !existe {
+		http.Error(w, "Artiste introuvable", http.StatusNotFound)
+		return
+	}
+	err = favoris.AjouterFavori(id)
+	if err != nil {
+		http.Error(w, "Impossible d'ajouter aux favoris", http.StatusInternalServerError)
+		return
+	}
+	http.Redirect(w, r, "/collection", http.StatusSeeOther)
+}
+func RetirerFavoriHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "Méthode non autorisée", http.StatusMethodNotAllowed)
+		return
+	}
+	id, err := strconv.Atoi(r.FormValue("id"))
+	if err != nil {
+		http.Error(w, "Identifiant invalide", http.StatusBadRequest)
+		return
+	}
+	err = favoris.SupprimerFavori(id)
+	if err != nil {
+		log.Println("Erreur suppression favori :", err)
+		http.Error(w, "Impossible de retirer ce favori", http.StatusInternalServerError)
+		return
+	}
+	http.Redirect(w, r, "/favoris", http.StatusSeeOther)
 }

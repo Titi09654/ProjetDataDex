@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/statics/styleCollections.css">
+    <link rel="stylesheet" href="/statics/stylecollection.css">
     <title>Collection</title>
 </head>
 <body>
@@ -15,8 +15,9 @@
             <h1>Collection d'artistes</h1>
             <p>Retrouvez tous vos artistes préférés</p>
         </section>
-        <a href="/recherches" class="home-link">Recherche</a>
         <a href="/" class="home-link">Accueil</a>
+        <a href="/recherches" class="home-link">Recherche</a>
+        <a href="/favoris" class="home-link">Favoris</a>
     </header>
     <main>
         <form action="/collection" method="GET">
@@ -170,20 +171,68 @@
              <label>
                <input type="checkbox" name="nationalite" value="Thaïlandaise">Thaïlandaise
             </label>
+            <h3>Artistes par page</h3>
+            <select name="limite">
+                <option value="10" {{if eq .Limite 10}}selected{{end}}>10</option>
+                <option value="20" {{if eq .Limite 20}}selected{{end}}>20</option>
+                <option value="30" {{if eq .Limite 30}}selected{{end}}>30</option>
+            </select>
+            <input type="hidden" name="page" value="1">
             <button type="submit">Appliquer</button>
             </details>
         </form>
         <div class="artists-container">
-            {{range .}}
-            <a href="/artist/{{.ID}}">
+            {{range .Artistes}}
             <div class="card">
-                <img src="{{.Photo}}" alt="Photo de {{.Nom}}">
-                <div class="artist-info">
-                     <h3>{{.ID}}</h3>
-                     <h3>{{.Nom}}</h3>
-                </div>
+                <a href="/artist/{{.ID}}">
+                    <span class="artist-id">{{.ID}}</span>
+                    <img src="{{.Photo}}" alt="Photo de {{.Nom}}">
+                    <div class="artist-info">
+                        <h3>{{.Nom}}</h3>
+                    </div>
+                </a>
+                <details class="artist-options">
+                    <summary>Options</summary>
+                    <div class="options-menu">
+                       <a href="/artist/{{.ID}}">Propriété</a>
+                       <form action="/favoris/ajouter" method="POST">
+                           <input type="hidden" name="id" value="{{.ID}}">
+                           <button type="submit">Ajouter à mes favoris</button>
+                       </form>  
+                    </div>
+                </details>
             </div>
-            </a>
+            {{end}}
+        </div>
+        <div class="pagination">
+            {{if gt .Page 1}}
+            <form action="/collection" method="GET">
+                <input type="hidden" name="page" value="{{.PagePrecedente}}">
+                <input type="hidden" name="limite" value="{{.Limite}}">
+                <input type="hidden" name="nom" value="{{.Nom}}">
+                {{range .Genres}}
+                <input type="hidden" name="genre" value="{{.}}">
+                {{end}}
+                {{range .Nationalites}}
+                <input type="hidden" name="nationalite" value="{{.}}">
+                {{end}}
+                <button type="submit">Précédent</button>
+            </form>
+            {{end}}
+            <p>Page {{.Page}} / {{.TotalPages}}</p>
+            {{if lt .Page .TotalPages}}
+            <form action="/collection" method="GET">
+                <input type="hidden" name="page" value="{{.PageSuivante}}">
+                <input type="hidden" name="limite" value="{{.Limite}}">
+                <input type="hidden" name="nom" value="{{.Nom}}">
+                {{range .Genres}}
+                <input type="hidden" name="genre" value="{{.}}">
+                {{end}}
+                {{range .Nationalites}}
+                <input type="hidden" name="nationalite" value="{{.}}">
+                {{end}}
+                <button type="submit">Suivant</button>
+            </form>
             {{end}}
         </div>
     </main>
@@ -205,6 +254,5 @@
         <p>© 2026 MusicDex — Tous droits réservés.</p>
     </div>
     </footer>
-    
 </body>
 </html>
