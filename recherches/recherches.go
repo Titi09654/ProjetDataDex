@@ -2,24 +2,21 @@ package recherches
 
 import (
 	"MusicDex/artists"
-	"MusicDex/yootube"
-	"bufio"
-	"encoding/json"
-	"fmt"
+	"MusicDex/musique"
 	"html/template"
-	"io"
 	"log"
 	"net/http"
-	"net/url"
-	"os"
 	"strings"
 )
 
 func RechercheArtist(Nom string) []artists.Artist {
 
 	var resultats []artists.Artist
+
+	Nom = strings.ToLower(strings.TrimSpace(Nom))
 	for _, artist := range artists.AllArtists {
-		if strings.Contains(strings.ToLower(Nom), strings.ToLower(artist.Nom)) || strings.Contains(strings.ToLower(artist.Nom), strings.ToLower(Nom)) {
+		nomArtiste := strings.ToLower(artist.Nom)
+		if strings.Contains(nomArtiste, Nom) || strings.Contains(Nom, nomArtiste) {
 			resultats = append(resultats, artist)
 		}
 	}
@@ -39,9 +36,36 @@ func RecherchesGeneral(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	recherche := r.URL.Query().Get("q")
-	resultatsArtistes := RechercheArtist(recherche)
-	resultatsMusiques := RechercheMusique(recherche, "")
+	rechercheMin := strings.ToLower(recherche)
 
+	var resultatsArtistes []artists.Artist
+	titreRecherche := rechercheMin
+	for _, artiste := range artists.AllArtists {
+		nomArtiste := strings.ToLower(artiste.Nom)
+		if strings.Contains(rechercheMin, nomArtiste) {
+			resultatsArtistes = append(resultatsArtistes, artiste)
+			titreRecherche = strings.ReplaceAll(titreRecherche, nomArtiste, "")
+		}
+	}
+	titreRecherche = strings.TrimSpace(titreRecherche)
+	resultatsMusiques := RechercheMusique(titreRecherche, 0)
+	for _, music := range resultatsMusiques {
+		for _, artiste := range artists.AllArtists {
+			if music.ArtistID == artiste.ID {
+				dejaPresent := false
+				for _, present := range resultatsArtistes {
+					if present.ID == artiste.ID {
+						dejaPresent = true
+						break
+					}
+				}
+				if !dejaPresent {
+					resultatsArtistes = append(resultatsArtistes, artiste)
+				}
+				break
+			}
+		}
+	}
 	result := ResultatsRecherche{
 		Recherche: recherche,
 		Artistes:  resultatsArtistes,
@@ -57,79 +81,29 @@ func RecherchesGeneral(w http.ResponseWriter, r *http.Request) {
 		log.Println(err)
 		return
 	}
-
 }
-func RechercheMusique(titre string, nomArtiste string) []artists.Music {
-	var yootb yootube.InformationYootube
-	recherche := titre + " " + nomArtiste
-	recherche = url.QueryEscape(recherche)
-
-	rep, err := os.Open("Api_clé.env")
+func RechercheMusique(titre string, artistID int) []artists.Music {
+	liste, err := musique.ChargerMusiques()
 	if err != nil {
-		fmt.Println(err)
+		log.Println("Erreur de chargement des musiques :", err)
 		return nil
 	}
-	defer rep.Close()
+	log.Println("Nombre de musiques chargées :", len(liste))
 
-	lecture := bufio.NewScanner(rep)
+	var resultat []artists.Music
 
-	var apiKey string
+	titre = strings.ToLower(strings.TrimSpace(titre))
 
-	for lecture.Scan() {
-
-		ligne := lecture.Text()
-		parties := strings.Split(ligne, "=")
-		if parties[0] == "YOUTUBE_API_KEY" {
-			apiKey = strings.Trim(parties[1], "\"")
+	for _, music := range liste {
+		if artistID != 0 && music.ArtistID != artistID {
+			continue
+		}
+		titreMusique := strings.ToLower(music.Titre)
+		titreCorrespond := strings.Contains(titreMusique, titre) || strings.Contains(titre, titreMusique)
+		if titre != "" && titreCorrespond {
+			resultat = append(resultat, music)
 		}
 	}
-	err = lecture.Err()
-	if err != nil {
-		fmt.Println(err)
-		return nil
-	}
-
-	requeteURL := fmt.Sprintf("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&q=%s&key=%s&maxResults=10", recherche, apiKey)
-	req, err := http.NewRequest("GET", requeteURL, nil)
-	if err != nil {
-		fmt.Println(err)
-		return nil
-	}
-
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		fmt.Println(err)
-		return nil
-	}
-
-	defer resp.Body.Close()
-
-	if resp.StatusCode != http.StatusOK {
-		fmt.Println(resp.Status)
-		return nil
-	}
-
-	body, err := io.ReadAll(resp.Body)
-	if err != nil {
-		fmt.Println(err)
-		return nil
-	}
-
-	err = json.Unmarshal(body, &yootb)
-	if err != nil {
-		fmt.Println(err)
-		return nil
-	}
-	var musiques []artists.Music
-
-	for _, video := range yootb.Info {
-		nouvelleMusique := artists.Music{
-			Titre:   video.Snippet.Title,
-			VideoID: video.Id.VideoID,
-		}
-
-		musiques = append(musiques, nouvelleMusique)
-
-	}
-	return musiques
+	log.Println("Nombre de résultats trouvés :", len(resultat))
+	return resultat
 }

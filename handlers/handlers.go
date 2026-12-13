@@ -4,9 +4,9 @@ import (
 	"MusicDex/artists"
 	"MusicDex/favoris"
 	"MusicDex/filtres"
+	"MusicDex/musique"
 	"MusicDex/recherches"
 	"MusicDex/wikipedia"
-	"MusicDex/yootube"
 	"fmt"
 	"html/template"
 	"log"
@@ -32,7 +32,18 @@ func ArtistMusic(w http.ResponseWriter, r *http.Request) {
 	}
 	for _, artist := range artists.AllArtists {
 		if inte == artist.ID {
-			listMusic := yootube.MusicYoo(artist.Nom)
+			listMusic, err := musique.ChargerMusiques()
+			if err != nil {
+				http.Error(w, "Erreur lors du chargement des musiques", http.StatusInternalServerError)
+				return
+			}
+			var musiquesArtiste []artists.Music
+
+			for _, m := range listMusic {
+				if m.ArtistID == artist.ID {
+					musiquesArtiste = append(musiquesArtiste, m)
+				}
+			}
 			parametres := r.URL.Query()
 
 			minVues, _ := strconv.ParseUint(parametres.Get("minVues"), 10, 64)
@@ -50,11 +61,11 @@ func ArtistMusic(w http.ResponseWriter, r *http.Request) {
 				Annees:  annees,
 				MinVues: uint(minVues),
 			}
-			listMusic = filtres.FiltreMusic(listMusic, filtre)
+			musiquesArtiste = filtres.FiltreMusic(musiquesArtiste, filtre)
 			Music := PageMusique{
 				Nom:     artist.Nom,
-				Musique: listMusic,
 				ID:      artist.ID,
+				Musique: musiquesArtiste,
 			}
 
 			repo, err := template.ParseFiles("templates/MusiqueArtiste.html")
@@ -125,7 +136,7 @@ func RechercheMusic(w http.ResponseWriter, r *http.Request) {
 
 	for _, artist := range artists.AllArtists {
 		if artist.ID == artistID {
-			musiques := recherches.RechercheMusique(titre, artist.Nom)
+			musiques := recherches.RechercheMusique(titre, artistID)
 
 			page := PageMusique{
 				Nom:     artist.Nom,

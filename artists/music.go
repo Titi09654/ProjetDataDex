@@ -7,4 +7,5 @@ type Music struct {
 	VideoID         string
 	NombreVues      uint
 	DateSortieMusic time.Time
+	ArtistID        int
 }
