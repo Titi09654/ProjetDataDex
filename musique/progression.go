@@ -5,8 +5,13 @@ import (
 	"os"
 )
 
-func ChargerProgression() (map[int]string, error) {
-	progression := make(map[int]string)
+type Progression struct {
+	PageToken string
+	Termine   bool
+}
+
+func ChargerProgression() (map[int]Progression, error) {
+	progression := make(map[int]Progression)
 	donnees, err := os.ReadFile("data/progression.json")
 	if err != nil {
 		if os.IsNotExist(err) {
@@ -21,7 +26,7 @@ func ChargerProgression() (map[int]string, error) {
 	return progression, nil
 }
 
-func SauvegarderProgression(progression map[int]string) error {
+func SauvegarderProgression(progression map[int]Progression) error {
 	donnees, err := json.MarshalIndent(progression, "", "    ")
 	if err != nil {
 		return err

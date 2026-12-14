@@ -1,7 +1,5 @@
 
-/* =========================================
-   MUSICDEX — NEON EDITORIAL
-========================================= */
+/*Une partie du CSS a été réalisée avec l’aide de l’IA, puis vérifiée et ajustée.*/
 
 :root {
     --background: #0d0b14;
@@ -33,10 +31,6 @@ body {
     color: var(--cream);
     overflow-x: hidden;
 }
-
-/* =========================================
-   HEADER
-========================================= */
 
 header {
     width: 100%;
@@ -84,10 +78,6 @@ header a:hover {
     box-shadow: 0 8px 30px rgba(255, 91, 93, 0.4);
 }
 
-/* =========================================
-   MAIN — AMBIANCE IMMERSIVE
-========================================= */
-
 main {
     position: relative;
     isolation: isolate;
@@ -110,8 +100,6 @@ main {
         linear-gradient(145deg, #171020, #0d0b14 65%);
 }
 
-/* Halo décoratif */
-
 main::before {
     content: "";
     position: absolute;
@@ -123,8 +111,6 @@ main::before {
         linear-gradient(110deg, transparent 10%, rgba(255,255,255,0.035) 50%, transparent 90%),
         radial-gradient(ellipse at center, transparent 20%, rgba(0,0,0,0.25) 100%);
 }
-
-/* Ligne lumineuse en bas */
 
 main::after {
     content: "";
@@ -145,10 +131,6 @@ main::after {
 
     box-shadow: 0 0 20px rgba(168,85,247,0.6);
 }
-
-/* =========================================
-   TITRE PRINCIPAL
-========================================= */
 
 main > h1 {
     max-width: 1100px;
@@ -178,10 +160,6 @@ main > h1 span {
     background-clip: text;
     color: transparent;
 }
-
-/* =========================================
-   SECTION BIENVENUE
-========================================= */
 
 main section {
     width: 100%;
@@ -214,10 +192,6 @@ main section p {
     font-size: 16px;
     line-height: 1.85;
 }
-
-/* =========================================
-   BOUTON COLLECTION
-========================================= */
 
 .collection-button {
     display: inline-block;
@@ -255,10 +229,6 @@ main section p {
     box-shadow: 0 12px 35px rgba(168, 85, 247, 0.4);
     filter: brightness(1.15);
 }
-
-/* =========================================
-   FOOTER
-========================================= */
 
 .footer {
     width: 100%;
@@ -328,10 +298,6 @@ main section p {
     color: #827a8e;
     font-size: 12px;
 }
-
-/* =========================================
-   RESPONSIVE
-========================================= */
 
 @media screen and (max-width: 900px) {
     main {

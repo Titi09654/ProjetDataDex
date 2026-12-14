@@ -1,7 +1,5 @@
 
-/* =========================================
-   MUSICDEX — SEARCH EXPERIENCE
-========================================= */
+/*Une partie du CSS a été réalisée avec l’aide de l’IA, puis vérifiée et ajustée.*/
 
 :root {
     --background: #0d0b14;
@@ -35,11 +33,6 @@ body {
     color: var(--cream);
     overflow-x: hidden;
 }
-
-/* =========================================
-   HEADER
-========================================= */
-
 header {
     width: 100%;
     min-height: 95px;
@@ -86,10 +79,6 @@ header a:hover {
     box-shadow: 0 8px 30px rgba(255,91,93,0.4);
 }
 
-/* =========================================
-   MAIN — AMBIANCE IMMERSIVE
-========================================= */
-
 main {
     position: relative;
     isolation: isolate;
@@ -119,10 +108,6 @@ main::after {
         linear-gradient(110deg, transparent 10%, rgba(255,255,255,0.025) 50%, transparent 90%),
         radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.18) 100%);
 }
-
-/* =========================================
-   BARRE DE RECHERCHE
-========================================= */
 
 main > form {
     position: relative;
@@ -218,10 +203,6 @@ main > form button:hover {
     filter: brightness(1.12);
 }
 
-/* =========================================
-   TITRES DES RÉSULTATS
-========================================= */
-
 main > h2 {
     margin-bottom: 15px;
     font-size: clamp(26px, 4vw, 38px);
@@ -253,10 +234,6 @@ main > h3 {
     font-weight: 900;
     letter-spacing: -0.5px;
 }
-
-/* =========================================
-   RÉSULTATS ARTISTES
-========================================= */
 
 .artistes-container {
     display: grid;
@@ -342,10 +319,6 @@ main > h3 {
     color: var(--cyan);
 }
 
-/* =========================================
-   ARTISTE ABSENT
-========================================= */
-
 .artiste-absent {
     grid-column: 1 / -1;
     padding: 35px;
@@ -370,10 +343,6 @@ main > h3 {
     font-size: 14px;
     line-height: 1.7;
 }
-
-/* =========================================
-   RÉSULTATS MUSIQUES
-========================================= */
 
 .musiques-container {
     display: grid;
@@ -419,10 +388,6 @@ main > h3 {
     border-radius: 10px;
     background: #08060d;
 }
-
-/* =========================================
-   RESPONSIVE
-========================================= */
 
 @media screen and (max-width: 900px) {
     main {

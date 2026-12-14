@@ -133,7 +133,7 @@ func PageFavoris(w http.ResponseWriter, r *http.Request) {
 	rep, err := template.ParseFiles("templates/favoris.html")
 	if err != nil {
 		log.Println("un", err)
-		http.Error(w, "Nous avons rencontrer un problème désolé.", http.StatusInternalServerError)
+		http.Error(w, "Nous avons rencontré un problème, désolé.", http.StatusInternalServerError)
 		return
 	}
 	var contenu bytes.Buffer
@@ -153,12 +153,12 @@ func Apropos(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if r.Method != http.MethodGet {
-		http.Error(w, "Désolé, La méthode utilisé n'est pas acceptable", http.StatusMethodNotAllowed)
+		http.Error(w, "Désolé, La méthode utilisée n'est pas autorisée.", http.StatusMethodNotAllowed)
 		return
 	}
 	resl, err := template.ParseFiles("templates/apropos.html")
 	if err != nil {
-		http.Error(w, "Nous avons rencontrer un problème", http.StatusInternalServerError)
+		http.Error(w, "Nous avons rencontré un problème", http.StatusInternalServerError)
 		return
 	}
 	err = resl.Execute(w, nil)

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet"  href="/statics/styleRecherche.css">
-    <title>Recherches artistes | musique</title>
+    <title>Recherche d'artistes | musique</title>
 </head>
 <body>
     <header>
@@ -16,9 +16,9 @@
     </header>
     <main>
         <form method="GET" action="/recherches">
-            <label for="recherche">Recherche</label>
+            <label for="recherche">Rechercher</label>
             <input type="text" id="recherche" name="q" placeholder="Nom d'un artiste ou d'une musique">
-            <button type="submit">Envoyer</button>
+            <button type="submit">Rechercher</button>
            
         </form>
         
@@ -26,7 +26,7 @@
             <h2>Recherche effectuée</h2>
             <p>{{.Recherche}}</p>
 
-            <h3>Les artistes trouvés :</h3>
+            <h3>Artistes trouvés :</h3>
 
             <div class="artistes-container">
                 {{range .Artistes}}
@@ -39,14 +39,14 @@
                 {{else}}
                 <br>
                 <div class="artiste-absent">
-                    <h3>Artiste non dans le catalogue.</h3>
+                    <h3>Artiste absent du catalogue.</h3>
                     <br>
                     <p>Aucun artiste correspondant dans notre collection.</p>
                 </div>
                 {{end}}
             </div>
             <br>
-            <h3>Les musiques trouvées :</h3>
+            <h3>Musiques trouvées :</h3>
 
             <div class="musiques-container">
                 {{range .Musique}}

@@ -1,7 +1,4 @@
-
-/* =========================================
-   MUSICDEX — PAGE MUSIQUES D'UN ARTISTE
-========================================= */
+/*Une partie du CSS a été réalisée avec l’aide de l’IA, puis vérifiée et ajustée.*/
 
 :root {
     --background: #0d0b14;
@@ -31,10 +28,6 @@ body {
     color: var(--cream);
     overflow-x: hidden;
 }
-
-/* =========================================
-   HEADER
-========================================= */
 
 .music-header {
     min-height: 95px;
@@ -74,10 +67,6 @@ body {
     box-shadow: 0 8px 28px rgba(255,91,93,0.4);
 }
 
-/* =========================================
-   MAIN
-========================================= */
-
 .music-main {
     position: relative;
     isolation: isolate;
@@ -91,10 +80,6 @@ body {
         radial-gradient(ellipse at 50% 100%, rgba(69,213,208,0.09), transparent 45%),
         linear-gradient(145deg, #171020, #0d0b14 65%);
 }
-
-/* =========================================
-   TITRE ARTISTE
-========================================= */
 
 .artist-title {
     max-width: 1400px;
@@ -117,10 +102,6 @@ body {
     -webkit-background-clip: text;
     color: transparent;
 }
-
-/* =========================================
-   FILTRES
-========================================= */
 
 .filtres {
     max-width: 1400px;
@@ -262,10 +243,6 @@ body {
     box-shadow: 0 7px 20px rgba(168,85,247,0.3);
 }
 
-/* =========================================
-   SECTION MUSIQUES
-========================================= */
-
 .music-grid {
     max-width: 1400px;
     margin: 0 auto;
@@ -275,10 +252,6 @@ body {
     gap: 25px;
     align-items: start;
 }
-
-/* =========================================
-   FORMULAIRE DE RECHERCHE
-========================================= */
 
 .music-grid > form {
     grid-column: 1 / -1;
@@ -354,10 +327,6 @@ body {
     box-shadow: 0 7px 20px rgba(69,213,208,0.2);
 }
 
-/* =========================================
-   CARTES MUSIQUES
-========================================= */
-
 .music-grid article {
     min-width: 0;
     padding: 16px;
@@ -397,10 +366,6 @@ body {
     background: #08060d;
 }
 
-/* =========================================
-   AUCUNE MUSIQUE
-========================================= */
-
 .music-grid > p {
     grid-column: 1 / -1;
     padding: 35px;
@@ -415,9 +380,6 @@ body {
     text-align: center;
 }
 
-/* =========================================
-   FOOTER — STYLE COMMUN MUSICDEX
-========================================= */
 .footer {
     width: 100%;
     padding: 40px 6% 20px;
@@ -487,10 +449,6 @@ body {
     font-size: 12px;
 }
 
-/* =========================================
-   RESPONSIVE
-========================================= */
-
 @media screen and (max-width: 700px) {
     .music-header {
         min-height: 80px;
@@ -551,7 +509,3 @@ body {
         align-items: flex-start;
     }
 }
-
-
-
-

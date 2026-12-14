@@ -27,7 +27,7 @@ func ArtistMusic(w http.ResponseWriter, r *http.Request) {
 	id := strings.TrimPrefix(chemin, supprimer)
 	inte, err := strconv.Atoi(id)
 	if err != nil {
-		http.Error(w, "Nous avons rencontrer un problème désolé", http.StatusInternalServerError)
+		http.Error(w, "Nous avons rencontré un problème, désolé", http.StatusInternalServerError)
 		return
 	}
 	for _, artist := range artists.AllArtists {
@@ -70,7 +70,7 @@ func ArtistMusic(w http.ResponseWriter, r *http.Request) {
 
 			repo, err := template.ParseFiles("templates/MusiqueArtiste.html")
 			if err != nil {
-				http.Error(w, "Désolé nous avons rencontrer un problème lors du chargement.", http.StatusInternalServerError)
+				http.Error(w, "Désolé nous avons rencontré un problème lors du chargement.", http.StatusInternalServerError)
 				fmt.Println(err)
 				return
 			}
@@ -84,6 +84,7 @@ func ArtistMusic(w http.ResponseWriter, r *http.Request) {
 	}
 	http.Error(w, "Page introuvable", http.StatusNotFound)
 }
+
 func ArtistDetail(w http.ResponseWriter, r *http.Request) {
 	requ := r.URL.Path
 	suppr := "/artist/"
@@ -91,7 +92,7 @@ func ArtistDetail(w http.ResponseWriter, r *http.Request) {
 
 	rep, err := strconv.Atoi(nb)
 	if err != nil {
-		http.Error(w, "L'artist n'existe pas", http.StatusBadRequest)
+		http.Error(w, "L'artiste n'existe pas", http.StatusBadRequest)
 		return
 	}
 	for i, artist := range artists.AllArtists {
@@ -102,13 +103,13 @@ func ArtistDetail(w http.ResponseWriter, r *http.Request) {
 			}
 			l, err := template.ParseFiles("templates/artist.html")
 			if err != nil {
-				http.Error(w, "Nous avons rencontrer un poblème desolé", http.StatusInternalServerError)
+				http.Error(w, "Nous avons rencontré un problème, desolé", http.StatusInternalServerError)
 				return
 			}
 			fmt.Println(artist.Photo)
 			err = l.Execute(w, artists.AllArtists[i])
 			if err != nil {
-				http.Error(w, "Nous avons rencontrer un problème desolé", http.StatusInternalServerError)
+				http.Error(w, "Nous avons rencontré un problème, desolé", http.StatusInternalServerError)
 				return
 			}
 			return
@@ -116,6 +117,7 @@ func ArtistDetail(w http.ResponseWriter, r *http.Request) {
 	}
 	http.Error(w, "Page introuvable", http.StatusNotFound)
 }
+
 func RechercheMusic(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		http.Error(w, "Méthode non autorisée", http.StatusMethodNotAllowed)
@@ -124,7 +126,7 @@ func RechercheMusic(w http.ResponseWriter, r *http.Request) {
 
 	artistID, err := strconv.Atoi(r.URL.Query().Get("artistID"))
 	if err != nil {
-		http.Error(w, "Identifiant artiste invalide", http.StatusBadRequest)
+		http.Error(w, "Identifiant l'artiste invalide", http.StatusBadRequest)
 		return
 	}
 
@@ -146,7 +148,7 @@ func RechercheMusic(w http.ResponseWriter, r *http.Request) {
 
 			repo, err := template.ParseFiles("templates/MusiqueArtiste.html")
 			if err != nil {
-				http.Error(w, "Erreur de chargement", http.StatusInternalServerError)
+				http.Error(w, "Erreur lors du  chargement de la page", http.StatusInternalServerError)
 				return
 			}
 
@@ -167,7 +169,7 @@ func AjouterFavoriHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	id, err := strconv.Atoi(r.FormValue("id"))
 	if err != nil {
-		http.Error(w, "Identifiant invalide", http.StatusBadRequest)
+		http.Error(w, "Identifiant invalide.", http.StatusBadRequest)
 		return
 	}
 	existe := false
@@ -201,7 +203,7 @@ func RetirerFavoriHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	err = favoris.SupprimerFavori(id)
 	if err != nil {
-		log.Println("Erreur suppression favori :", err)
+		log.Println("Erreur lors de la suppression du favori :", err)
 		http.Error(w, "Impossible de retirer ce favori", http.StatusInternalServerError)
 		return
 	}

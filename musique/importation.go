@@ -18,12 +18,21 @@ func ImporterToutesLesMusiques() {
 		return
 	}
 	for _, artiste := range artists.AllArtists {
+		etat := progression[artiste.ID]
+		if etat.Termine {
+			fmt.Println("Déjà importé :", artiste.Nom)
+			continue
+		}
 		fmt.Println("Importation de :", artiste.Nom)
 
-		token := progression[artiste.ID]
-		nouvellesMusiques, nouveauToken := yootube.MusicYoo(artiste.Nom, token, artiste.ID)
-		if nouveauToken != "" {
-			progression[artiste.ID] = nouveauToken
+		nouvellesMusiques, nouveauToken, err := yootube.MusicYoo(
+			artiste.Nom,
+			etat.PageToken,
+			artiste.ID,
+		)
+		if err != nil {
+			fmt.Println("Erreur pour", artiste.Nom, ":", err)
+			return
 		}
 		for _, nouvelle := range nouvellesMusiques {
 			existe := false
@@ -38,16 +47,18 @@ func ImporterToutesLesMusiques() {
 				liste = append(liste, nouvelle)
 			}
 		}
-	}
-	err = SauvegarderMusiques(liste)
-	if err != nil {
-		fmt.Println("Erreur de sauvegarde :", err)
-		return
-	}
-	err = SauvegarderProgression(progression)
-	if err != nil {
-		fmt.Println("Erreur de sauvegarde de la progression :", err)
-		return
+		progression[artiste.ID] = Progression{
+			PageToken: nouveauToken,
+			Termine:   nouveauToken == "",
+		}
+		if err := SauvegarderMusiques(liste); err != nil {
+			fmt.Println("Erreur de sauvegarde :", err)
+			return
+		}
+		if err := SauvegarderProgression(progression); err != nil {
+			fmt.Println("Erreur de sauvegarde de la progression :", err)
+			return
+		}
 	}
 	fmt.Println("Importation terminée !")
 }

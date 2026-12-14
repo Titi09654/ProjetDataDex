@@ -1,7 +1,4 @@
-
-/* =========================================
-   MUSICDEX — PAGE ARTISTE
-========================================= */
+/*Une partie du CSS a été réalisée avec l’aide de l’IA, puis vérifiée et ajustée.*/
 
 :root {
     --background: #0d0b14;
@@ -29,11 +26,6 @@ body {
     background: var(--background);
     color: var(--cream);
 }
-
-/* =========================================
-   HEADER
-========================================= */
-
 .site-header {
     min-height: 95px;
     width: 100%;
@@ -87,10 +79,6 @@ body {
     font-size: 18px;
 }
 
-/* =========================================
-   MAIN
-========================================= */
-
 main {
     position: relative;
     isolation: isolate;
@@ -109,11 +97,6 @@ main {
         radial-gradient(ellipse at 50% 100%, rgba(69,213,208,0.09), transparent 45%),
         linear-gradient(145deg, #171020, #0d0b14 65%);
 }
-
-/* =========================================
-   CONTENEUR ARTISTE
-========================================= */
-
 .artist-detail {
     width: 100%;
     max-width: 1150px;
@@ -154,10 +137,6 @@ main {
     );
 }
 
-/* =========================================
-   PHOTO ARTISTE
-========================================= */
-
 .artist-photo {
     width: 100%;
     height: 490px;
@@ -172,10 +151,6 @@ main {
 
     box-shadow: 0 15px 40px rgba(0,0,0,0.3);
 }
-
-/* =========================================
-   INFORMATIONS ARTISTE
-========================================= */
 
 .artist-content {
     min-width: 0;
@@ -221,10 +196,6 @@ main {
     border-radius: 10px;
 }
 
-/* =========================================
-   BIOGRAPHIE
-========================================= */
-
 .bio-title {
     display: flex;
     align-items: center;
@@ -248,11 +219,6 @@ main {
     text-align: justify;
     white-space: pre-line;
 }
-
-/* =========================================
-   BOUTON ÉCOUTER
-========================================= */
-
 .listen-button {
     display: inline-flex;
     align-items: center;
@@ -290,9 +256,6 @@ main {
     filter: brightness(1.1);
 }
 
-/* =========================================
-   FOOTER — STYLE COMMUN MUSICDEX
-========================================= */
 .footer {
     width: 100%;
     padding: 40px 6% 20px;
@@ -361,10 +324,6 @@ main {
     color: #827a8e;
     font-size: 12px;
 }
-
-/* =========================================
-   RESPONSIVE
-========================================= */
 
 @media screen and (max-width: 850px) {
     main {

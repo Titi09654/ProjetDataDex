@@ -32,7 +32,7 @@ type ResultatsRecherche struct {
 func RecherchesGeneral(w http.ResponseWriter, r *http.Request) {
 
 	if r.Method != http.MethodGet || r.URL.Path != "/recherches" {
-		http.Error(w, "désolé nous avons rencontrer un problème.", http.StatusNotFound)
+		http.Error(w, "désolé, nous avons rencontré un problème.", http.StatusNotFound)
 		return
 	}
 	recherche := r.URL.Query().Get("q")
@@ -73,7 +73,7 @@ func RecherchesGeneral(w http.ResponseWriter, r *http.Request) {
 	}
 	rep, err := template.ParseFiles("templates/recherches.html")
 	if err != nil {
-		http.Error(w, "Désolé, nous avons rencontrer un problème durant le chargement.", http.StatusInternalServerError)
+		http.Error(w, "Désolé, nous avons rencontré un problème durant le chargement.", http.StatusInternalServerError)
 		return
 	}
 	err = rep.Execute(w, result)

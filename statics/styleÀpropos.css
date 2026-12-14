@@ -1,8 +1,4 @@
-
-/* =========================
-   VARIABLES ET RESET
-========================= */
-
+/*Une partie du CSS a été réalisée avec l’aide de l’IA, puis vérifiée et ajustée.*/
 :root {
     --background: #0d0b14;
     --surface: #17131f;
@@ -33,10 +29,6 @@ body {
         var(--background);
     color: var(--cream);
 }
-
-/* =========================
-   HEADER
-========================= */
 
 .about-header {
     width: 100%;
@@ -79,20 +71,12 @@ body {
     box-shadow: 0 0 12px rgba(255, 113, 72, 0.3);
 }
 
-/* =========================
-   CONTENU PRINCIPAL
-========================= */
-
 .about-main {
     width: 88%;
     max-width: 1250px;
     margin: auto;
     padding: 70px 0;
 }
-
-/* =========================
-   INTRODUCTION
-========================= */
 
 .about-hero {
     text-align: center;
@@ -130,10 +114,6 @@ body {
     line-height: 1.8;
 }
 
-/* =========================
-   PRESENTATION
-========================= */
-
 .about-presentation {
     margin-bottom: 85px;
     padding: 40px;
@@ -166,10 +146,6 @@ body {
 .about-presentation p:last-child {
     margin-bottom: 0;
 }
-
-/* =========================
-   FONCTIONNALITÉS
-========================= */
 
 .about-features {
     margin-bottom: 100px;
@@ -212,10 +188,6 @@ body {
     font-size: 13px;
     line-height: 1.7;
 }
-
-/* =========================
-   FAQ
-========================= */
 
 .about-faq {
     margin-bottom: 100px;
@@ -288,10 +260,6 @@ body {
     padding-bottom: 25px;
 }
 
-/* =========================
-   CONCLUSION
-========================= */
-
 .about-conclusion {
     padding: 55px 35px;
     text-align: center;
@@ -321,10 +289,6 @@ body {
     font-size: 17px;
     font-weight: 900;
 }
-
-/* =========================
-   FOOTER
-========================= */
 
 .footer {
     width: 100%;
@@ -394,10 +358,6 @@ body {
     color: #827a8e;
     font-size: 12px;
 }
-
-/* =========================
-   RESPONSIVE
-========================= */
 
 @media (max-width: 900px) {
     .features-grid {

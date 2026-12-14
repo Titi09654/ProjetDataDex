@@ -48,12 +48,12 @@ type ResourceID struct {
 	VideoID string `json:"videoId"`
 }
 
-func MusicYoo(Nom string, pageToken string, ArtistID int) ([]artists.Music, string) {
+func MusicYoo(Nom string, pageToken string, ArtistID int) ([]artists.Music, string, error) {
 
 	Rech := RechercheChaineArtiste(Nom)
 	if Rech == "" {
-		fmt.Println("Nous avons rencontré un problème désolé")
-		return nil, ""
+		fmt.Println("Nous avons rencontré un problème, désolé")
+		return nil, pageToken, fmt.Errorf("échec de récupération des musiques de %s", Nom)
 	}
 
 	var yootb InformationYootube
@@ -61,7 +61,7 @@ func MusicYoo(Nom string, pageToken string, ArtistID int) ([]artists.Music, stri
 	rep, err := os.Open("Api_clé.env")
 	if err != nil {
 		fmt.Println(err)
-		return nil, ""
+		return nil, pageToken, fmt.Errorf("échec de récupération des musiques de %s", Nom)
 	}
 	defer rep.Close()
 
@@ -76,61 +76,51 @@ func MusicYoo(Nom string, pageToken string, ArtistID int) ([]artists.Music, stri
 			apiKey = strings.Trim(parties[1], "\"")
 		}
 	}
-
 	err = lecture.Err()
 	if err != nil {
 		fmt.Println(err)
-		return nil, ""
+		return nil, pageToken, fmt.Errorf("échec de récupération des musiques de %s", Nom)
 	}
-
 	if apiKey == "" {
 		fmt.Println("La clé YouTube est introuvable")
-		return nil, ""
+		return nil, pageToken, fmt.Errorf("échec de récupération des musiques de %s", Nom)
 	}
 	var Musique []artists.Music
 
 	for i := 0; i < 2; i++ {
 
-		requeteURL := fmt.Sprintf(
-			"https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&channelId=%s&key=%s&maxResults=50&pageToken=%s",
-			Rech, apiKey, pageToken,
-		)
+		requeteURL := fmt.Sprintf("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&channelId=%s&key=%s&maxResults=50&pageToken=%s", Rech, apiKey, pageToken)
 
 		req, err := http.NewRequest("GET", requeteURL, nil)
 		if err != nil {
 			fmt.Println(err)
-			return nil, ""
+			return nil, pageToken, fmt.Errorf("échec de récupération des musiques de %s", Nom)
 		}
-
 		resp, err := http.DefaultClient.Do(req)
 		if err != nil {
 			fmt.Println(err)
-			return nil, ""
+			return nil, pageToken, fmt.Errorf("échec de récupération des musiques de %s", Nom)
 		}
-
 		if resp.StatusCode != http.StatusOK {
 			corps, _ := io.ReadAll(resp.Body)
 			resp.Body.Close()
 
 			fmt.Println("Erreur YouTube :", resp.Status)
 			fmt.Println(string(corps))
-			return nil, ""
+			return nil, pageToken, fmt.Errorf("échec de récupération des musiques de %s", Nom)
 		}
-
 		body, err := io.ReadAll(resp.Body)
 		resp.Body.Close()
 
 		if err != nil {
 			fmt.Println(err)
-			return nil, ""
+			return nil, pageToken, fmt.Errorf("échec de récupération des musiques de %s", Nom)
 		}
-
 		err = json.Unmarshal(body, &yootb)
 		if err != nil {
 			fmt.Println(err)
-			return nil, ""
+			return nil, pageToken, fmt.Errorf("échec de récupération des musiques de %s", Nom)
 		}
-
 		for _, YootubeReponse := range yootb.Info {
 			nouvelleMusique := artists.Music{
 				Titre:           YootubeReponse.Snippet.Title,
@@ -138,94 +128,76 @@ func MusicYoo(Nom string, pageToken string, ArtistID int) ([]artists.Music, stri
 				DateSortieMusic: YootubeReponse.Snippet.DateSortieMusic,
 				ArtistID:        ArtistID,
 			}
-
 			Musique = append(Musique, nouvelleMusique)
 		}
-
 		pageToken = yootb.NextPageToken
 
 		if pageToken == "" {
 			break
 		}
 	}
-
 	var Stats InformationStats
 	var ids string
 	var videoIDs []string
 
 	for debut := 0; debut < len(Musique); debut += 50 {
-
 		fin := debut + 50
 		if fin > len(Musique) {
 			fin = len(Musique)
 		}
-
 		videoIDs = nil
 
 		for _, musique := range Musique[debut:fin] {
 			videoIDs = append(videoIDs, musique.VideoID)
 		}
-
 		ids = strings.Join(videoIDs, ",")
 
-		requetesURL := fmt.Sprintf(
-			"https://www.googleapis.com/youtube/v3/videos?part=statistics&id=%s&key=%s",
-			ids, apiKey,
-		)
+		requetesURL := fmt.Sprintf("https://www.googleapis.com/youtube/v3/videos?part=statistics&id=%s&key=%s", ids, apiKey)
 
 		reqStats, err := http.NewRequest("GET", requetesURL, nil)
 		if err != nil {
 			fmt.Println(err)
-			return nil, ""
+			return nil, pageToken, fmt.Errorf("échec de récupération des statistiques de %s", Nom)
 		}
-
 		respStats, err := http.DefaultClient.Do(reqStats)
 		if err != nil {
 			fmt.Println(err)
-			return nil, ""
+			return nil, pageToken, fmt.Errorf("échec de récupération des statistiques de %s", Nom)
 		}
-
 		if respStats.StatusCode != http.StatusOK {
 			fmt.Println(respStats.Status)
 			respStats.Body.Close()
-			return nil, ""
+			return nil, pageToken, fmt.Errorf("échec de récupération des statistiques de %s", Nom)
 		}
-
 		bodyStats, err := io.ReadAll(respStats.Body)
 		respStats.Body.Close()
 
 		if err != nil {
 			fmt.Println(err)
-			return nil, ""
+			return nil, pageToken, fmt.Errorf("échec de récupération des statistiques de %s", Nom)
 		}
-
 		err = json.Unmarshal(bodyStats, &Stats)
 		if err != nil {
 			fmt.Println(err)
-			return nil, ""
+			return nil, pageToken, fmt.Errorf("échec de récupération des statistiques de %s", Nom)
 		}
-
 		for _, stat := range Stats.Info {
 			for i := range Musique {
-
 				if Musique[i].VideoID == stat.ID {
 					nombreVues, err := strconv.ParseUint(
 						stat.Statistics.NombreVues, 10, 64,
 					)
-
 					if err != nil {
 						fmt.Println(err)
 						continue
 					}
-
 					Musique[i].NombreVues = uint(nombreVues)
 					break
 				}
 			}
 		}
 	}
-
-	return Musique, pageToken
+	return Musique, pageToken, nil
 }
 
 func RechercheChaineArtiste(Nom string) string {

@@ -1,1 +1,130 @@
-[]
+{
+    "1": {
+        "PageToken": "CGQQAA",
+        "Termine": false
+    },
+    "10": {
+        "PageToken": "",
+        "Termine": true
+    },
+    "11": {
+        "PageToken": "CGQQAA",
+        "Termine": false
+    },
+    "12": {
+        "PageToken": "CGQQAA",
+        "Termine": false
+    },
+    "13": {
+        "PageToken": "CGQQAA",
+        "Termine": false
+    },
+    "14": {
+        "PageToken": "CDIQAA",
+        "Termine": false
+    },
+    "15": {
+        "PageToken": "CDIQAA",
+        "Termine": false
+    },
+    "16": {
+        "PageToken": "CDIQAA",
+        "Termine": false
+    },
+    "17": {
+        "PageToken": "CDIQAA",
+        "Termine": false
+    },
+    "18": {
+        "PageToken": "CDIQAA",
+        "Termine": false
+    },
+    "19": {
+        "PageToken": "CGQQAA",
+        "Termine": false
+    },
+    "2": {
+        "PageToken": "CGQQAA",
+        "Termine": false
+    },
+    "20": {
+        "PageToken": "",
+        "Termine": true
+    },
+    "21": {
+        "PageToken": "CGQQAA",
+        "Termine": false
+    },
+    "22": {
+        "PageToken": "CGQQAA",
+        "Termine": false
+    },
+    "23": {
+        "PageToken": "CGQQAA",
+        "Termine": false
+    },
+    "24": {
+        "PageToken": "CDIQAA",
+        "Termine": false
+    },
+    "25": {
+        "PageToken": "CGQQAA",
+        "Termine": false
+    },
+    "26": {
+        "PageToken": "CDIQAA",
+        "Termine": false
+    },
+    "27": {
+        "PageToken": "CGQQAA",
+        "Termine": false
+    },
+    "28": {
+        "PageToken": "CGQQAA",
+        "Termine": false
+    },
+    "29": {
+        "PageToken": "CGQQAA",
+        "Termine": false
+    },
+    "3": {
+        "PageToken": "CGQQAA",
+        "Termine": false
+    },
+    "30": {
+        "PageToken": "CGQQAA",
+        "Termine": false
+    },
+    "31": {
+        "PageToken": "CGQQAA",
+        "Termine": false
+    },
+    "32": {
+        "PageToken": "CGQQAA",
+        "Termine": false
+    },
+    "4": {
+        "PageToken": "CGQQAA",
+        "Termine": false
+    },
+    "5": {
+        "PageToken": "",
+        "Termine": true
+    },
+    "6": {
+        "PageToken": "CGQQAA",
+        "Termine": false
+    },
+    "7": {
+        "PageToken": "CDIQAA",
+        "Termine": false
+    },
+    "8": {
+        "PageToken": "CGQQAA",
+        "Termine": false
+    },
+    "9": {
+        "PageToken": "CGQQAA",
+        "Termine": false
+    }
+}
